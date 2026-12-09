@@ -93,7 +93,8 @@
         </div>
         <span class="badge">Del campo directo al comprador</span>
         <h1 class="font-display text-5xl font-bold leading-[1.05] text-bosque md:text-6xl">Conectamos agricultores con compradores</h1>
-        <p class="max-w-lg text-lg leading-relaxed text-musgo">Publica tus lotes de cosecha o encuentra producto fresco en origen. Sin intermediarios, con contacto directo por WhatsApp o correo.</p>
+        <p class="max-w-lg text-lg leading-relaxed text-musgo">Agricultores de <b>Huayopata</b> (La Convención, Cusco) venden su té, café, cacao, palta y más directo al comprador. Pago seguro dentro de la app y de cada venta se retiene el 10%: 5% para el <b>fondo de restauración de suelos</b>, 3% para la pasarela de pago y 2% para el mantenimiento de la app.</p>
+        <a href="#como-funciona" class="self-start font-semibold text-hoja hover:text-bosque">¿Cómo funciona? Ver el manual de uso ↓</a>
       </div>
 
       <form id="form-rol" class="flex flex-col gap-5 rounded-3xl border border-borde bg-white p-8">
@@ -119,7 +120,7 @@
             </span>
             <span class="flex flex-1 flex-col gap-1">
               <span class="font-display text-xl font-semibold">Soy Comprador</span>
-              <span class="text-sm text-musgo">Persona o empresa: encuentra lotes y contacta al productor.</span>
+              <span class="text-sm text-musgo">Persona o empresa: compra cosechas de Huayopata con pago seguro.</span>
             </span>
           </label>
         </fieldset>
@@ -128,10 +129,22 @@
       </form>
     </div>
 
-    <div id="como-funciona" class="mt-20 grid gap-6 sm:grid-cols-3">
-      <div class="flex flex-col gap-2 rounded-2xl border border-borde bg-white p-6"><span class="font-display text-3xl font-bold text-hoja">1</span><h3 class="font-display text-lg font-semibold">Crea tu perfil</h3><p class="text-sm text-musgo">Agricultor con su chacra o comprador persona / empresa.</p></div>
-      <div class="flex flex-col gap-2 rounded-2xl border border-borde bg-white p-6"><span class="font-display text-3xl font-bold text-hoja">2</span><h3 class="font-display text-lg font-semibold">Publica o explora lotes</h3><p class="text-sm text-musgo">Producto, cantidad estimada, unidad y precio sugerido.</p></div>
-      <div class="flex flex-col gap-2 rounded-2xl border border-borde bg-white p-6"><span class="font-display text-3xl font-bold text-hoja">3</span><h3 class="font-display text-lg font-semibold">Contacta directo</h3><p class="text-sm text-musgo">WhatsApp, llamada o correo con el productor.</p></div>
+    <div id="como-funciona" class="mt-20 flex flex-col gap-8">
+      <div class="flex flex-col gap-2 text-center">
+        <span class="badge self-center">Manual de uso</span>
+        <h2 class="font-display text-4xl font-bold text-bosque">¿Cómo funciona AgroConnect?</h2>
+        <p class="text-musgo">Elige tu perfil para ver los pasos.</p>
+      </div>
+      <div class="grid gap-6 md:grid-cols-2" id="manual-inicio"></div>
+      <div class="flex flex-col items-center gap-3 rounded-3xl bg-bosque p-8 text-center text-white sm:flex-row sm:text-left">
+        <span class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-lima text-bosque">
+          <svg class="h-8 w-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+        </span>
+        <div class="flex flex-col gap-1">
+          <h3 class="font-display text-xl font-semibold">Retención del 10% en cada compra</h3>
+          <p class="text-menta">Cuando un comprador paga, el sistema separa automáticamente el 10%: 5% para recuperar los suelos de Huayopata, 3% para la pasarela de pago y 2% para el mantenimiento de la app. El agricultor recibe el 90%.</p>
+        </div>
+      </div>
     </div>
   </main>
 </section>
@@ -239,12 +252,12 @@
         <div><label class="label" for="f-finca">Nombre de la chacra / finca</label><input id="f-finca" name="nombre_finca" required class="input" placeholder="Nombre de tu chacra o finca" /></div>
         <div><label class="label" for="f-productor">Nombre del productor</label><input id="f-productor" name="nombre_productor" required class="input" placeholder="Nombre completo del productor" /></div>
         <div><label class="label" for="f-cultivo">Cultivo principal</label>
-          <select id="f-cultivo" name="cultivo_principal" required class="input"><option value="">Selecciona un cultivo</option><option>Papa</option><option>Maíz</option><option>Café</option><option>Cacao</option><option>Palta</option><option>Uva</option><option>Arroz</option><option>Quinua</option><option>Cebolla</option><option>Mandarina</option><option value="__otros">Otros...</option></select>
+          <select id="f-cultivo" name="cultivo_principal" required class="input" data-productos></select>
           <div id="f-cultivo-otro-wrap" class="mt-3 hidden">
             <label class="label" for="f-cultivo-otro">Escribe tu cultivo</label>
             <input id="f-cultivo-otro" name="cultivo_otro" class="input" placeholder="Ej. Kiwicha, maracuyá, ají…" />
           </div></div>
-        <div><label class="label" for="f-otros">Otros cultivos</label><input id="f-otros" name="otros_cultivos" class="input" placeholder="Ej. haba, olluco, oca" /></div>
+        <div><label class="label" for="f-otros">Otros cultivos</label><input id="f-otros" name="otros_cultivos" class="input" placeholder="Ej. plátano, yuca, cítricos" /></div>
         <div><label class="label" for="f-area">Área cultivable (hectáreas)</label><input id="f-area" name="area_hectareas" type="number" min="0" step="0.1" class="input" placeholder="Ej. 3.5" /></div>
         <div><label class="label" for="f-riego">Tipo de riego</label>
           <select id="f-riego" name="riego" class="input"><option value="">Selecciona</option><option value="secano">Secano (lluvia)</option><option value="gravedad">Gravedad</option><option value="goteo">Goteo</option><option value="aspersion">Aspersión</option><option value="__otros">Otros...</option></select>
@@ -257,9 +270,9 @@
       <fieldset class="grid gap-5 sm:grid-cols-3">
         <legend class="mb-4 font-display text-lg font-semibold">Ubicación de la chacra</legend>
         <div><label class="label" for="f-depto">Departamento</label><select id="f-depto" name="departamento" required class="input" data-departamentos></select></div>
-        <div><label class="label" for="f-prov">Provincia</label><input id="f-prov" name="provincia" required class="input" placeholder="Ej. Huancayo" /></div>
-        <div><label class="label" for="f-dist">Distrito</label><input id="f-dist" name="distrito" class="input" placeholder="Ej. Sapallanga" /></div>
-        <div class="sm:col-span-3"><label class="label" for="f-ref">Dirección o referencia</label><input id="f-ref" name="direccion_referencia" class="input" placeholder="Ej. Km 12 carretera central, frente al colegio" /></div>
+        <div><label class="label" for="f-prov">Provincia</label><input id="f-prov" name="provincia" required class="input" value="La Convención" placeholder="Ej. La Convención" /></div>
+        <div><label class="label" for="f-dist">Distrito</label><input id="f-dist" name="distrito" class="input" value="Huayopata" placeholder="Ej. Huayopata" /></div>
+        <div class="sm:col-span-3"><label class="label" for="f-ref">Dirección o referencia</label><input id="f-ref" name="direccion_referencia" class="input" placeholder="Ej. Sector Huyro, anexo Amaybamba, km 140 de la carretera" /></div>
         <div class="flex flex-col gap-2.5 sm:col-span-3">
           <div class="flex flex-wrap items-end justify-between gap-3">
             <div>
@@ -308,7 +321,18 @@
         <span class="text-[15px] text-musgo" id="pub-finca-info"></span>
         <span class="text-sm text-musgo" id="pub-persona"></span>
       </div>
-      <a href="#/agricultor/finca" class="btn-ghost" id="pub-btn-finca">Editar mi chacra</a>
+      <div class="flex flex-wrap gap-3">
+        <a href="#/agricultor/finca" class="btn-ghost" id="pub-btn-finca">Editar mi chacra</a>
+        <a href="#/agricultor/cosecha" class="btn-primary">+ Registrar nueva cosecha</a>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-4">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <h2 class="font-display text-2xl font-semibold">Pedidos recibidos</h2>
+        <span class="text-sm text-musgo" id="ped-rec-count"></span>
+      </div>
+      <div id="ped-rec-lista" class="flex flex-col gap-3"></div>
     </div>
 
     <div class="flex flex-col gap-4">
@@ -319,55 +343,137 @@
       <div id="pub-lista" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4"></div>
     </div>
 
-    <button type="button" id="btn-nueva" class="flex h-[60px] items-center gap-2.5 self-center rounded-full bg-hoja px-9 text-[17px] font-semibold text-white hover:bg-hojaosc">
+    <a href="#/agricultor/cosecha" id="btn-nueva" class="flex h-[60px] items-center gap-2.5 self-center rounded-full bg-hoja px-9 text-[17px] font-semibold text-white hover:bg-hojaosc">
       <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-      Publicar nueva publicación
-    </button>
+      Registrar nueva cosecha
+    </a>
   </main>
 </section>
 
 <!-- =====================================================================
-     07 · PAGO CON YAPE (7%)
+     REGISTRAR NUEVA COSECHA (agricultor) – pantalla simple
      ===================================================================== -->
-<section data-screen="agricultor-pago">
-  <main class="mx-auto max-w-5xl px-6 pb-20 pt-12">
-    <div class="mb-6 flex flex-col gap-1.5">
-      <span class="badge">Lote vendido</span>
-      <h1 class="h1">Paga la comisión del <span data-pct></span> por tu venta</h1>
-      <p class="text-[15px] text-musgo" id="pago-lote-info"></p>
-    </div>
-    <div class="flex flex-wrap gap-6">
-      <div class="flex min-w-[300px] flex-1 flex-col items-center gap-4 rounded-3xl border border-borde bg-white p-8 text-center">
-        <h2 class="font-display text-2xl font-bold text-bosque">Paga con Yape</h2>
-        <p class="text-[15px] text-musgo">Escanea el código desde tu app Yape.</p>
-        <div class="rounded-2xl border-2 border-hoja bg-white p-4" id="yape-qr"></div>
-        <div class="flex flex-col gap-0.5">
-          <span class="text-sm text-musgo">Titular</span>
-          <span class="font-semibold" id="yape-titular"></span>
-          <span class="text-[15px] text-musgo" id="yape-numero"></span>
-        </div>
+<section data-screen="agricultor-cosecha">
+  <main class="mx-auto max-w-3xl px-6 pb-20 pt-10">
+    <form id="form-cosecha" class="card flex flex-col gap-6" novalidate>
+      <div>
+        <span class="badge" id="cos-badge">Nueva cosecha</span>
+        <h1 class="h1 mt-2" id="cos-titulo">Registrar Nueva Cosecha</h1>
+        <p class="mt-1.5 text-[15px] text-musgo">Completa los datos de tu cosecha. Todos los campos son obligatorios. Publicar es gratis.</p>
       </div>
 
-      <form id="form-pago" class="flex min-w-[320px] flex-1 flex-col gap-5 rounded-3xl border border-borde bg-white p-8">
-        <h2 class="font-display text-xl font-semibold">Resumen del pago</h2>
+      <div class="grid gap-5 sm:grid-cols-2">
         <div>
-          <label class="label" for="pago-monto">Total de la venta (S/)</label>
-          <input id="pago-monto" name="monto_base" type="number" min="0" step="0.01" required readonly class="input bg-fondo" />
-          <span class="mt-1.5 block text-xs text-musgo" id="pago-detalle"></span>
+          <label class="label" for="c-prod">Producto</label>
+          <select id="c-prod" name="producto" class="input" data-productos></select>
+          <div id="c-prod-otro-wrap" class="mt-3 hidden">
+            <label class="label" for="c-prod-otro">Escribe tu producto</label>
+            <input id="c-prod-otro" name="producto_otro" class="input" placeholder="Ej. Granadilla, achiote…" />
+          </div>
         </div>
-        <div class="flex justify-between text-[15px]"><span class="text-musgo">Comisión de AgroConnect</span><span class="font-semibold" id="pago-pct"></span></div>
-        <div class="flex flex-col gap-1 rounded-2xl bg-bosque p-5 text-white">
-          <span class="text-sm text-menta">Monto a transferir por Yape</span>
-          <span class="font-display text-4xl font-bold" id="pago-total" aria-live="polite">S/ 0.00</span>
-        </div>
-        <div><label class="label" for="pago-op">N° de operación Yape</label><input id="pago-op" name="numero_operacion" required inputmode="numeric" class="input" placeholder="Ej. 01234567" /></div>
-        <div data-foto="captura" data-foto-label="Captura del pago (opcional)"></div>
-        <p class="hidden rounded-lg bg-red-50 px-4 py-3 text-sm font-medium text-red-800" data-error role="alert"></p>
-        <button type="submit" class="btn-primary">Ya pagué la comisión</button>
-        <a href="#/agricultor/publicaciones" class="self-center text-sm font-semibold text-hoja hover:underline">Pagar después</a>
-      </form>
-    </div>
+        <div><label class="label" for="c-var">Variedad</label><input id="c-var" name="variedad" class="input" placeholder="Ej. Typica, Bourbon, Huyro…" /></div>
+        <div><label class="label" for="c-cant">Cantidad disponible</label><input id="c-cant" name="cantidad_estimada" type="number" min="0" step="any" class="input" placeholder="Ej. 200" /></div>
+        <div><label class="label" for="c-uni">Unidad</label><select id="c-uni" name="unidad" class="input" data-unidades></select></div>
+        <div><label class="label" for="c-precio">Precio por unidad (S/)</label><input id="c-precio" name="precio_sugerido" type="number" min="0" step="0.01" class="input" placeholder="Ej. 18.50" /></div>
+        <div><label class="label" for="c-cal">Calidad</label><select id="c-cal" name="calidad" class="input"><option value="">Selecciona</option><option>Primera</option><option>Segunda</option><option>Tercera</option><option>Mixta</option></select></div>
+        <div><label class="label" for="c-fecha">Disponible desde</label><input id="c-fecha" name="disponible_desde" type="date" class="input" /></div>
+        <fieldset>
+          <legend class="label">Forma de entrega</legend>
+          <div class="flex flex-col gap-1">
+            <label class="flex min-h-[40px] items-center gap-2"><input type="radio" name="entrega" value="recojo_chacra" class="h-5 w-5 accent-hoja" />Recojo en chacra</label>
+            <label class="flex min-h-[40px] items-center gap-2"><input type="radio" name="entrega" value="entrega_mercado" class="h-5 w-5 accent-hoja" />Entrega en mercado</label>
+            <label class="flex min-h-[40px] items-center gap-2"><input type="radio" name="entrega" value="envio_coordinar" class="h-5 w-5 accent-hoja" />Envío a coordinar</label>
+          </div>
+        </fieldset>
+      </div>
+
+      <div>
+        <span class="label">Fotos del producto (mínimo 1)</span>
+        <div id="c-fotos-actuales" class="mb-2.5 hidden flex-wrap gap-2"></div>
+        <label for="c-fotos" class="flex h-24 cursor-pointer items-center justify-center gap-2.5 rounded-xl border-2 border-dashed border-hoja bg-brote font-semibold text-bosque">
+          <svg class="h-5 w-5 text-hoja" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+          <span id="c-fotos-txt">Subir hasta 6 fotos</span>
+        </label>
+        <input id="c-fotos" type="file" accept="image/*" multiple class="sr-only" />
+      </div>
+      <div><label class="label" for="c-com">Descripción para el comprador</label><textarea id="c-com" name="comentarios" rows="3" class="input" placeholder="Altitud, secado, empaque, tamaño de los sacos…"></textarea></div>
+
+      <div class="flex flex-col gap-2 rounded-2xl border border-borde bg-brote px-5 py-4 text-[15px]">
+        <div class="flex justify-between"><span class="text-musgo">Valor de toda la cosecha</span><span class="font-semibold" id="c-total">S/ 0.00</span></div>
+        <div class="flex justify-between"><span class="text-musgo">Si vendes todo, recibes (90%)</span><span class="font-semibold text-hoja" id="c-recibes">S/ 0.00</span></div>
+        <div class="flex justify-between"><span class="text-musgo">Fondo de restauración de suelos (5%)</span><span class="font-semibold" id="c-fondo">S/ 0.00</span></div>
+        <div class="flex justify-between"><span class="text-musgo">Pasarela de pago (3%)</span><span class="font-semibold" id="c-pasarela">S/ 0.00</span></div>
+        <div class="flex justify-between"><span class="text-musgo">Mantenimiento de la app (2%)</span><span class="font-semibold" id="c-mant">S/ 0.00</span></div>
+      </div>
+
+      <p class="hidden rounded-lg bg-red-50 px-4 py-3 text-sm font-medium text-red-800" data-error role="alert"></p>
+      <div class="flex flex-wrap justify-between gap-3">
+        <a href="#/agricultor/publicaciones" class="btn-outline">Cancelar</a>
+        <button type="submit" class="btn-primary" id="btn-cosecha">Publicar cosecha</button>
+      </div>
+    </form>
   </main>
+</section>
+
+<!-- =====================================================================
+     CHECKOUT (comprador): cantidad + pago dentro de la app
+     ===================================================================== -->
+<section data-screen="checkout">
+  <main class="mx-auto max-w-5xl px-6 pb-20 pt-10">
+    <div class="mb-5 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-3 text-sm font-medium text-amber-900">
+      Prototipo en etapa de prueba: el pago es <b>simulado</b>. No ingreses datos de tarjeta reales.
+    </div>
+    <form id="form-checkout" class="flex flex-wrap gap-6" novalidate>
+      <section class="flex min-w-[300px] flex-1 flex-col gap-5 rounded-3xl border border-borde bg-white p-7">
+        <h1 class="h1">Hacer pedido</h1>
+        <div class="flex items-center gap-4" id="co-producto"></div>
+        <div>
+          <label class="label" for="co-cant">Cantidad (<span id="co-unidad"></span>)</label>
+          <input id="co-cant" name="cantidad" type="number" min="0" step="any" required class="input" />
+          <span class="mt-1.5 block text-xs text-musgo" id="co-disp"></span>
+        </div>
+        <div class="flex flex-col gap-2 rounded-2xl border border-borde bg-brote px-5 py-4 text-[15px]">
+          <div class="flex justify-between"><span class="text-musgo">Precio por unidad</span><span class="font-semibold" id="co-precio"></span></div>
+          <div class="flex justify-between"><span class="text-musgo">Para el agricultor (90%)</span><span class="font-semibold" id="co-agri">S/ 0.00</span></div>
+          <div class="flex justify-between"><span class="text-musgo">Fondo de restauración de suelos (5%)</span><span class="font-semibold" id="co-fondo">S/ 0.00</span></div>
+          <div class="flex justify-between"><span class="text-musgo">Pasarela de pago (3%)</span><span class="font-semibold" id="co-pasarela">S/ 0.00</span></div>
+          <div class="flex justify-between"><span class="text-musgo">Mantenimiento de la app (2%)</span><span class="font-semibold" id="co-mant">S/ 0.00</span></div>
+          <div class="mt-1 flex justify-between border-t border-borde pt-2 text-lg"><span class="font-semibold">Total a pagar</span><span class="font-display font-bold text-bosque" id="co-total">S/ 0.00</span></div>
+        </div>
+      </section>
+
+      <section class="flex min-w-[300px] flex-1 flex-col gap-5 rounded-3xl border border-borde bg-white p-7">
+        <h2 class="font-display text-xl font-semibold">Método de pago</h2>
+        <div class="grid grid-cols-3 gap-3">
+          <label class="flex cursor-pointer flex-col items-center gap-1 rounded-2xl border border-linea p-4 text-center font-semibold has-[:checked]:border-2 has-[:checked]:border-hoja has-[:checked]:bg-brote"><input type="radio" name="metodo" value="yape" class="sr-only" checked /><span class="text-lg" style="color:#742284">Yape</span></label>
+          <label class="flex cursor-pointer flex-col items-center gap-1 rounded-2xl border border-linea p-4 text-center font-semibold has-[:checked]:border-2 has-[:checked]:border-hoja has-[:checked]:bg-brote"><input type="radio" name="metodo" value="plin" class="sr-only" /><span class="text-lg" style="color:#0b7d8c">Plin</span></label>
+          <label class="flex cursor-pointer flex-col items-center gap-1 rounded-2xl border border-linea p-4 text-center font-semibold has-[:checked]:border-2 has-[:checked]:border-hoja has-[:checked]:bg-brote"><input type="radio" name="metodo" value="tarjeta" class="sr-only" /><span class="text-lg text-bosque">Tarjeta</span></label>
+        </div>
+        <div id="co-pago-yape" class="flex flex-col items-center gap-3 text-center">
+          <p class="text-sm text-musgo">Escanea el QR desde tu app Yape y paga el total.</p>
+          <div class="rounded-2xl border-2 border-hoja bg-white p-3" id="yape-qr"></div>
+          <span class="text-sm text-musgo">Titular: <b id="yape-titular"></b></span>
+        </div>
+        <div id="co-pago-plin" class="hidden rounded-2xl border border-borde bg-fondo p-4 text-sm text-musgo">
+          En esta versión de prueba, el pago con Plin es <b>simulado</b>. Escribe cualquier número de operación para continuar.
+        </div>
+        <div id="co-pago-tarjeta" class="hidden rounded-2xl border border-borde bg-fondo p-4 text-sm text-musgo">
+          En esta versión de prueba, el pago con tarjeta es <b>simulado</b>: no se piden datos de tarjeta. En la versión final se conectará una pasarela de pagos (por ejemplo Culqi, Izipay o Mercado Pago) que hace la división 90% / 5% / 3% / 2% automáticamente.
+        </div>
+        <div id="co-op-wrap"><label class="label" for="co-op">N° de operación</label><input id="co-op" name="numero_operacion" class="input" inputmode="numeric" placeholder="Ej. 01234567" /></div>
+        <p class="hidden rounded-lg bg-red-50 px-4 py-3 text-sm font-medium text-red-800" data-error role="alert"></p>
+        <button type="submit" class="btn-primary h-14 text-[17px]" id="btn-pagar">Pagar</button>
+        <a href="#/lotes" class="self-center text-sm font-semibold text-hoja hover:underline">Volver a los lotes</a>
+      </section>
+    </form>
+  </main>
+</section>
+
+<!-- =====================================================================
+     ¡PEDIDO CONFIRMADO! + desbloqueo del WhatsApp
+     ===================================================================== -->
+<section data-screen="pedido">
+  <main class="mx-auto max-w-xl px-6 pb-20 pt-12" id="pedido-cont"></main>
 </section>
 
 <!-- =====================================================================
@@ -479,6 +585,10 @@
         <a href="#/salir" class="btn-outline">Cerrar sesión</a>
       </div>
     </div>
+    <div class="flex flex-col gap-4">
+      <h2 class="font-display text-2xl font-semibold">Mis pedidos</h2>
+      <div id="mis-pedidos" class="flex flex-col gap-3"></div>
+    </div>
   </main>
 </section>
 
@@ -488,14 +598,12 @@
 <section data-screen="lotes">
   <div class="bg-hoja px-6 py-10">
     <div class="mx-auto flex max-w-6xl flex-col gap-5">
-      <h1 class="font-display text-4xl font-bold text-white">Lotes en venta</h1>
+      <h1 class="font-display text-4xl font-bold text-white">Lotes en venta · Huayopata</h1>
       <form id="form-busqueda" role="search" class="flex flex-wrap gap-3">
         <label for="b-texto" class="sr-only">Buscar producto o finca</label>
-        <input id="b-texto" name="texto" type="search" class="input h-[52px] min-w-[240px] flex-1 border-0" placeholder="Buscar producto, finca o región…" />
-        <label for="b-region" class="sr-only">Región</label>
-        <select id="b-region" name="region" class="input h-[52px] w-full border-0 sm:w-52"><option value="">Todas las regiones</option></select>
-        <label for="b-cat" class="sr-only">Categoría</label>
-        <select id="b-cat" name="categoria" class="input h-[52px] w-full border-0 sm:w-52"><option value="">Todas las categorías</option></select>
+        <input id="b-texto" name="texto" type="search" class="input h-[52px] min-w-[240px] flex-1 border-0" placeholder="Buscar producto, variedad o chacra…" />
+        <label for="b-cat" class="sr-only">Producto</label>
+        <select id="b-cat" name="categoria" class="input h-[52px] w-full border-0 sm:w-52"><option value="">Todos los productos</option></select>
         <button type="submit" class="h-[52px] rounded-[10px] bg-lima px-7 font-bold text-bosque hover:brightness-95">Buscar</button>
       </form>
     </div>
@@ -514,129 +622,37 @@
 </section>
 
 <!-- =====================================================================
-     06 · VENTANA: OFRECER LOTE DE COSECHA
+     MANUAL DE USO – ventana flotante al elegir Agricultor o Comprador
      ===================================================================== -->
-<div id="modal-lote" class="fixed inset-0 z-50 hidden overflow-y-auto bg-bosque/80 px-4 py-10" data-modal>
-  <form id="form-lote" novalidate role="dialog" aria-modal="true" aria-labelledby="titulo-lote" class="mx-auto w-full max-w-3xl overflow-hidden rounded-3xl bg-white">
-    <div class="flex items-start justify-between gap-4 px-8 pt-7">
-      <div>
-        <span class="text-[13px] font-semibold text-hoja" id="lote-finca">Nueva publicación</span>
-        <h2 id="titulo-lote" class="h1 mt-1">Ofrecer lote de cosecha</h2>
-      </div>
-      <button type="button" data-cerrar aria-label="Cerrar" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brote text-bosque hover:bg-menta"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-    </div>
-
-    <div role="tablist" class="mt-5 flex gap-2 border-b border-borde px-8">
-      <button type="button" role="tab" class="tab" aria-selected="true" data-tab="datos">Datos del lote</button>
-      <button type="button" role="tab" class="tab" aria-selected="false" data-tab="extra">Detalles extra</button>
-    </div>
-
-    <div class="flex flex-col gap-5 px-8 py-7">
-      <div role="tabpanel" data-panel="datos" class="grid gap-5 sm:grid-cols-2">
-        <div><label class="label" for="l-prod">Producto</label><input id="l-prod" name="producto" required class="input" placeholder="Ej. Papa amarilla" /></div>
-        <div><label class="label" for="l-var">Variedad</label><input id="l-var" name="variedad" required class="input" placeholder="Ej. Tumbay" /></div>
-        <div class="sm:col-span-2"><label class="label" for="l-cat">Categoría</label><select id="l-cat" name="categoria" required class="input" data-categorias-select></select></div>
-        <div><label class="label" for="l-cant">Cantidad estimada</label><input id="l-cant" name="cantidad_estimada" type="number" min="0" step="any" required class="input" placeholder="Ej. 2000" /></div>
-        <div><label class="label" for="l-uni">Unidad</label><select id="l-uni" name="unidad" required class="input" data-unidades></select></div>
-        <div class="sm:col-span-2"><label class="label" for="l-precio">Precio sugerido por unidad (S/)</label><input id="l-precio" name="precio_sugerido" type="number" min="0" step="0.01" required class="input" placeholder="Ej. 2.80" /></div>
-      </div>
-
-      <div role="tabpanel" data-panel="extra" class="hidden grid-cols-1 gap-5 sm:grid-cols-2">
-        <div><label class="label" for="l-cal">Calidad / categoría</label><select id="l-cal" name="calidad" required class="input"><option value="">Selecciona</option><option>Primera</option><option>Segunda</option><option>Tercera</option><option>Mixta</option></select></div>
-        <div><label class="label" for="l-fecha">Disponible desde</label><input id="l-fecha" name="disponible_desde" type="date" required class="input" /></div>
-        <fieldset class="sm:col-span-2">
-          <legend class="mb-2 text-sm font-semibold">Forma de entrega</legend>
-          <div class="flex flex-wrap gap-5">
-            <label class="flex min-h-[44px] items-center gap-2"><input type="radio" name="entrega" value="recojo_chacra" required class="h-5 w-5 accent-hoja" />Recojo en chacra</label>
-            <label class="flex min-h-[44px] items-center gap-2"><input type="radio" name="entrega" value="entrega_mercado" class="h-5 w-5 accent-hoja" />Entrega en mercado</label>
-            <label class="flex min-h-[44px] items-center gap-2"><input type="radio" name="entrega" value="envio_coordinar" class="h-5 w-5 accent-hoja" />Envío a coordinar</label>
-          </div>
-        </fieldset>
-        <div class="sm:col-span-2">
-          <span class="label">Fotos del lote (mínimo 1)</span>
-          <div id="l-fotos-actuales" class="mb-2.5 hidden flex-wrap gap-2"></div>
-          <label for="l-fotos" class="flex h-24 cursor-pointer items-center justify-center gap-2.5 rounded-xl border-2 border-dashed border-hoja bg-brote font-semibold text-bosque">
-            <svg class="h-5 w-5 text-hoja" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
-            <span id="l-fotos-txt">Subir hasta 6 fotos</span>
-          </label>
-          <input id="l-fotos" name="fotos" type="file" accept="image/*" multiple class="sr-only" />
-        </div>
-        <div class="sm:col-span-2"><label class="label" for="l-com">Comentarios para el comprador</label><textarea id="l-com" name="comentarios" rows="3" required class="input" placeholder="Calibre, estado de la cosecha, empaque…"></textarea></div>
-      </div>
-
-      <div class="flex flex-col gap-2.5 rounded-2xl border border-borde bg-brote px-5 py-4">
-        <div class="flex justify-between text-[15px]"><span class="text-musgo">Valor estimado del lote</span><span class="font-semibold" id="lote-total">S/ 0.00</span></div>
-        <div class="flex justify-between text-[15px]"><span class="text-musgo" id="lote-pct-label">Comisión solo si vendes</span><span class="font-semibold text-hoja" id="lote-comision">S/ 0.00</span></div>
-      </div>
-    </div>
-
-    <p class="-mt-2 px-8 pb-4 text-[13px] text-musgo">Todos los campos son obligatorios. Publicar es gratis: la comisión se paga solo cuando marcas el lote como vendido.</p>
-    <div class="px-8"><p class="mb-5 hidden rounded-lg bg-red-50 px-4 py-3 text-sm font-medium text-red-800" data-error role="alert"></p></div>
-    <div class="flex flex-wrap justify-between gap-3 px-8 pb-8">
-      <button type="button" data-cerrar class="btn-outline">Cancelar</button>
-      <button type="submit" class="btn-primary" id="btn-guardar-lote">Publicar lote a compradores</button>
-    </div>
-  </form>
-</div>
-
-<!-- =====================================================================
-     VENTANA: MARCAR LOTE COMO VENDIDO → luego QR de Yape del 7%
-     ===================================================================== -->
-<div id="modal-vendido" class="fixed inset-0 z-50 hidden overflow-y-auto bg-bosque/80 px-4 py-10" data-modal>
-  <form id="form-vendido" role="dialog" aria-modal="true" aria-labelledby="titulo-vendido" class="mx-auto flex w-full max-w-lg flex-col gap-5 rounded-3xl bg-white p-8">
+<div id="modal-guia" class="fixed inset-0 z-50 hidden overflow-y-auto bg-bosque/80 px-4 py-10" data-modal>
+  <div role="dialog" aria-modal="true" aria-labelledby="guia-titulo" class="mx-auto flex w-full max-w-xl flex-col gap-5 rounded-3xl bg-white p-8">
     <div class="flex items-start justify-between gap-4">
       <div>
-        <span class="text-[13px] font-semibold text-hoja" id="vendido-lote"></span>
-        <h2 id="titulo-vendido" class="h1 mt-1">Marcar como vendido</h2>
+        <span class="badge">Manual de uso</span>
+        <h2 id="guia-titulo" class="h1 mt-2"></h2>
       </div>
       <button type="button" data-cerrar aria-label="Cerrar" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brote text-bosque hover:bg-menta"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     </div>
-    <p class="text-[15px] text-musgo">Confirma los datos finales de la venta acordada con el comprador.</p>
-    <div class="grid gap-4 sm:grid-cols-2">
-      <div><label class="label" for="v-cant">Cantidad vendida (<span id="v-unidad"></span>)</label><input id="v-cant" name="cantidad_vendida" type="number" min="0" step="any" required class="input" /></div>
-      <div><label class="label" for="v-precio">Precio final por unidad (S/)</label><input id="v-precio" name="precio_final" type="number" min="0" step="0.01" required class="input" /></div>
-    </div>
-    <div class="flex flex-col gap-2.5 rounded-2xl border border-borde bg-brote px-5 py-4">
-      <div class="flex justify-between text-[15px]"><span class="text-musgo">Total de la venta</span><span class="font-semibold" id="v-total">S/ 0.00</span></div>
-      <div class="flex justify-between text-[15px]"><span class="text-musgo">Comisión a pagar (<span data-pct></span>)</span><span class="font-bold text-hoja" id="v-comision">S/ 0.00</span></div>
-    </div>
-    <p class="hidden rounded-lg bg-red-50 px-4 py-3 text-sm font-medium text-red-800" data-error role="alert"></p>
-    <div class="flex flex-wrap justify-between gap-3">
-      <button type="button" data-cerrar class="btn-outline">Cancelar</button>
-      <button type="submit" class="btn-primary">Confirmar venta y pagar</button>
-    </div>
-  </form>
+    <ol class="flex flex-col gap-3" id="guia-pasos"></ol>
+    <button type="button" id="btn-guia-continuar" class="btn-primary">Entendido, crear mi cuenta</button>
+  </div>
 </div>
 
-<!-- =====================================================================
-     14 · VENTANA: ESTOY INTERESADO (WhatsApp, llamada, correo)
-     ===================================================================== -->
-<div id="modal-contacto" class="fixed inset-0 z-50 hidden overflow-y-auto bg-bosque/80 px-4 py-16" data-modal>
-  <div role="dialog" aria-modal="true" aria-labelledby="contacto-nombre" class="mx-auto flex max-w-[480px] flex-col gap-5 rounded-3xl bg-white p-8">
-    <div class="flex justify-end">
-      <button type="button" data-cerrar aria-label="Cerrar" class="flex h-11 w-11 items-center justify-center rounded-full bg-brote text-bosque hover:bg-menta"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+<!-- Calificar al agricultor -->
+<div id="modal-calificar" class="fixed inset-0 z-50 hidden overflow-y-auto bg-bosque/80 px-4 py-16" data-modal>
+  <form id="form-calificar" role="dialog" aria-modal="true" aria-labelledby="cal-titulo" class="mx-auto flex w-full max-w-md flex-col gap-5 rounded-3xl bg-white p-8">
+    <div class="flex items-start justify-between gap-4">
+      <h2 id="cal-titulo" class="h1">Califica tu compra</h2>
+      <button type="button" data-cerrar aria-label="Cerrar" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brote text-bosque hover:bg-menta"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     </div>
-    <div class="-mt-6 flex flex-col items-center gap-2.5 text-center">
-      <span aria-hidden="true" id="contacto-ini" class="flex h-[88px] w-[88px] items-center justify-center rounded-full bg-hoja font-display text-3xl font-bold text-white"></span>
-      <h2 id="contacto-nombre" class="h1"></h2>
-      <span class="text-[15px] text-musgo" id="contacto-lote"></span>
-    </div>
-    <div class="flex flex-col gap-3">
-      <a id="c-wsp" target="_blank" rel="noopener noreferrer" class="flex min-h-[64px] items-center gap-3.5 rounded-2xl bg-hoja px-5 text-white hover:bg-hojaosc">
-        <svg class="h-6 w-6 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
-        <span class="flex flex-col"><span class="font-semibold">Escribir por WhatsApp</span><span class="text-sm text-menta" data-tel></span></span>
-      </a>
-      <a id="c-tel" class="flex min-h-[64px] items-center gap-3.5 rounded-2xl border-2 border-hoja bg-white px-5 text-bosque hover:bg-brote">
-        <svg class="h-6 w-6 shrink-0 text-hoja" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        <span class="flex flex-col"><span class="font-semibold">Llamar al productor</span><span class="text-sm text-musgo" data-tel></span></span>
-      </a>
-      <a id="c-mail" class="flex min-h-[64px] items-center gap-3.5 rounded-2xl border border-borde bg-brote px-5 text-bosque hover:border-hoja">
-        <svg class="h-6 w-6 shrink-0 text-hoja" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-        <span class="flex flex-col"><span class="font-semibold">Enviar correo electrónico</span><span class="text-sm text-musgo" id="c-mail-txt"></span></span>
-      </a>
-    </div>
-    <button type="button" data-cerrar class="self-center p-2.5 font-semibold text-hoja">Volver al lote</button>
-  </div>
+    <p class="text-[15px] text-musgo" id="cal-sub"></p>
+    <fieldset class="flex justify-center gap-2" id="cal-estrellas">
+      <legend class="sr-only">Estrellas</legend>
+    </fieldset>
+    <div><label class="label" for="cal-com">Comentario (opcional)</label><textarea id="cal-com" name="comentario" rows="3" maxlength="300" class="input" placeholder="¿Cómo fue la calidad y la entrega?"></textarea></div>
+    <p class="hidden rounded-lg bg-red-50 px-4 py-3 text-sm font-medium text-red-800" data-error role="alert"></p>
+    <button type="submit" class="btn-primary">Enviar calificación</button>
+  </form>
 </div>
 
 <!-- Aviso flotante (guardado / error) -->
@@ -662,7 +678,7 @@
    CONFIGURACIÓN
    ===================================================================== */
 const CONFIG = {
-  comisionPorcentaje: 7, // % que se cobra por publicar
+
   yape: {
     titular: "Ingrid Jackelin Trigoso Quiroz",
     numero: "", // opcional: número de celular de Yape (si se deja vacío, no se muestra)
@@ -680,7 +696,13 @@ const UNIDADES = [
   { v: "arroba", label: "Arrobas", corto: "arrobas" },
   { v: "unidad", label: "Unidades", corto: "unidades" },
 ];
-const CATEGORIAS = ["Tubérculos", "Frutas", "Hortalizas", "Granos y cereales", "Café y cacao", "Orgánicos"];
+// Productos de Huayopata (La Convención, Cusco). "Otros..." permite escribir uno distinto.
+const PRODUCTOS = ["Té", "Café", "Cacao", "Palta", "Piña", "Plátano", "Naranja", "Mandarina", "Yuca"];
+const CATEGORIAS = PRODUCTOS; // preferencias de compra = productos de Huayopata
+const FONDO_PCT = 5, PASARELA_PCT = 3, MANT_PCT = 2; // retención total 10%
+const AGRI_PCT = 100 - FONDO_PCT - PASARELA_PCT - MANT_PCT; // 90% para el agricultor
+/** Divide un total: fondo de suelos, pasarela, mantenimiento y lo que recibe el agricultor */
+const dividir = (total) => { const fondo = redondear(total * FONDO_PCT / 100), pasarela = redondear(total * PASARELA_PCT / 100), mant = redondear(total * MANT_PCT / 100); return { fondo, pasarela, mant, agri: redondear(total - fondo - pasarela - mant) }; };          // % de cada compra para el fondo de restauración de suelos
 const DEPARTAMENTOS = ["Amazonas","Áncash","Apurímac","Arequipa","Ayacucho","Cajamarca","Callao","Cusco","Huancavelica","Huánuco","Ica","Junín","La Libertad","Lambayeque","Lima","Loreto","Madre de Dios","Moquegua","Pasco","Piura","Puno","San Martín","Tacna","Tumbes","Ucayali"];
 const ENTREGAS = { recojo_chacra: "Recojo en chacra", entrega_mercado: "Entrega en mercado", envio_coordinar: "Envío a coordinar" };
 
@@ -754,7 +776,9 @@ async function enviarDatos(tipo, datos, archivos = {}) {
       : await subirFoto(f, tipo);
   }
   // Relaciona finca, lote y pago con el correo de quien se registró
-  if (!fila.email && estado.correo) fila.email = estado.correo;
+  // (los lotes son públicos: no llevan el correo del agricultor)
+  if (!fila.email && estado.correo && tipo !== "lote_cosecha") fila.email = estado.correo;
+  if (tipo === "lote_cosecha") fila.email = null;
 
   console.log("[AgroConnect] Guardando en contactos:", fila);
   const { error } = await db.from("contactos").insert(fila);
@@ -813,6 +837,7 @@ async function guardarFormulario(form, accion) {
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const redondear = (n) => Math.round(n * 100) / 100;
 const soles = (n) => "S/ " + Number(n || 0).toLocaleString("es-PE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const unidadCorta = (u) => UNIDADES.find((x) => x.v === u)?.corto ?? u;
 const ir = (ruta) => {
@@ -887,6 +912,7 @@ function iniciarPlantillas() {
         </label>
       </div>`);
   });
+  $$("[data-productos]").forEach((el) => (el.innerHTML = `<option value="">Selecciona</option>` + PRODUCTOS.map((c) => `<option>${c}</option>`).join("") + `<option value="__otros">Otros...</option>`));
   $$("[data-categorias-select]").forEach((el) => (el.innerHTML = `<option value="">Selecciona</option>` + CATEGORIAS.map((c) => `<option>${c}</option>`).join("")));
   $$("[data-departamentos]").forEach((el) => (el.innerHTML = `<option value="">Selecciona</option>` + DEPARTAMENTOS.map((d) => `<option>${d}</option>`).join("")));
   $$("[data-unidades]").forEach((el) => (el.innerHTML = UNIDADES.map((u) => `<option value="${u.v}">${u.label}</option>`).join("")));
@@ -955,9 +981,11 @@ const RUTAS = {
   // Solo agricultores
   "/agricultor/publicaciones": { screen: "agricultor-publicaciones", solo: "agricultor", activo: "perfil", antes: renderPublicaciones },
   "/agricultor/finca": { screen: "agricultor-finca", solo: "agricultor", back: ["#/agricultor/publicaciones", "Mi perfil"], antes: prepararFinca },
-  "/agricultor/pago": { screen: "agricultor-pago", solo: "agricultor", back: ["#/agricultor/publicaciones", "Volver a mi perfil"], antes: renderPago },
+  "/agricultor/cosecha": { screen: "agricultor-cosecha", solo: "agricultor", back: ["#/agricultor/publicaciones", "Mi perfil"], antes: prepararCosecha },
   // Solo compradores
-  "/comprador/perfil": { screen: "comprador-perfil", solo: "comprador", activo: "perfil", antes: renderPerfilComprador },
+  "/comprador/perfil": { screen: "comprador-perfil", solo: "comprador", activo: "perfil", antes: () => { renderPerfilComprador(); renderMisPedidos(); } },
+  "/comprar": { screen: "checkout", solo: "comprador", back: ["#/lotes", "Lotes en venta"], antes: renderCheckout },
+  "/pedido": { screen: "pedido", solo: "comprador", back: ["#/comprador/perfil", "Mis pedidos"], antes: renderPedido },
   "/lotes": { screen: "lotes", solo: "comprador", activo: "lotes", antes: renderLotes },
   "/lote": { screen: "lote-detalle", solo: "comprador", back: ["#/lotes", "Lotes en venta"], antes: renderDetalle },
 };
@@ -997,7 +1025,8 @@ function router() {
   if (hash === "/salir") { cerrarSesion(); return; }
   if (hash === "/perfil") { ir(rutaPerfil()); return; }
   if (hash === "/login" && estado.usuarioId && estado.tipoUsuario) { ir(rutaPerfil()); return; } // ya inició sesión
-  const [ruta, param] = hash.startsWith("/lote/") ? ["/lote", decodeURIComponent(hash.slice(6))] : [hash, null];
+  const conParam = hash.match(/^\/(lote|comprar|pedido)\/(.+)$/);
+  const [ruta, param] = conParam ? ["/" + conParam[1], decodeURIComponent(conParam[2])] : [hash, null];
   const conf = RUTAS[ruta] || RUTAS["/"];
 
   // Acceso: cada sección solo para su tipo de cuenta
@@ -1022,6 +1051,7 @@ function router() {
   }
 
   cerrarModales();
+  if (conf.screen !== "agricultor-cosecha" && ruta !== "/agricultor/cosecha") estado.loteEditando = null;
   conf.antes?.(param);
   $$("[data-screen]").forEach((s) => s.classList.toggle("activa", s.dataset.screen === conf.screen));
   pintarMenu(conf);
@@ -1051,6 +1081,43 @@ $$("[data-modal]").forEach((m) => {
 document.addEventListener("keydown", (e) => e.key === "Escape" && cerrarModales());
 
 /* =====================================================================
+   MANUAL DE USO – mismo contenido en la ventana flotante y en la portada
+   ===================================================================== */
+const MANUAL = {
+  agricultor: {
+    titulo: "Si eres agricultor",
+    pasos: [
+      ["Crea tu cuenta", "Con tu correo y una contraseña, o con “Continuar con Google”."],
+      ["Registra tu chacra", "Nombre, cultivo principal y ubicación en Huayopata. Marca tu parcela en el mapa."],
+      ["Registra tu cosecha", "En “Mi perfil” pulsa “Registrar nueva cosecha”: producto, cantidad, precio por unidad y fotos. Publicar es gratis."],
+      ["Recibe pedidos pagados", "Cuando un comprador paga, verás el pedido en “Pedidos recibidos” con lo que te corresponde: el 90% del total (se retiene 10%: 5% fondo de suelos, 3% pasarela, 2% mantenimiento)."],
+      ["Coordina la entrega", "El comprador te escribirá por WhatsApp con el número de orden. También puedes escribirle tú desde el pedido."],
+    ],
+  },
+  comprador: {
+    titulo: "Si eres comprador",
+    pasos: [
+      ["Crea tu cuenta", "Como persona o como empresa (con RUC)."],
+      ["Explora la vitrina", "En “Lotes en venta” ves las cosechas de Huayopata con fotos, precio por unidad y la calificación del agricultor."],
+      ["Compra ahora", "Elige la cantidad y paga dentro de la app con Yape, Plin o tarjeta. El agricultor recibe el 90%; el 10% se reparte en 5% fondo de restauración de suelos, 3% pasarela de pago y 2% mantenimiento."],
+      ["¡Pedido confirmado!", "Recibes tu número de orden y se habilita el botón “Coordinar entrega por WhatsApp”."],
+      ["Coordina y califica", "Acuerda la entrega por WhatsApp (ubicación, fotos, transporte) y luego califica al agricultor en “Mis pedidos”."],
+    ],
+  },
+};
+const htmlPasos = (rol) => MANUAL[rol].pasos.map(([t, d], i) => `
+  <li class="flex gap-3.5">
+    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-hoja font-display font-bold text-white">${i + 1}</span>
+    <span class="flex flex-col gap-0.5"><span class="font-semibold">${t}</span><span class="text-sm leading-relaxed text-musgo">${d}</span></span>
+  </li>`).join("");
+// Sección "¿Cómo funciona?" de la portada
+$("#manual-inicio").innerHTML = ["agricultor", "comprador"].map((rol) => `
+  <div class="flex flex-col gap-4 rounded-3xl border border-borde bg-white p-7">
+    <h3 class="font-display text-2xl font-semibold text-bosque">${MANUAL[rol].titulo}</h3>
+    <ol class="flex flex-col gap-3.5">${htmlPasos(rol)}</ol>
+  </div>`).join("");
+
+/* =====================================================================
    01 · INICIO – Elegir rol
    ===================================================================== */
 function handleSubmitRol(e) {
@@ -1061,7 +1128,11 @@ function handleSubmitRol(e) {
     ir(rutaPerfil());
     return;
   }
-  ir(rol === "agricultor" ? "/agricultor/registro" : "/comprador");
+  // Manual de uso en una ventana flotante antes de crear la cuenta
+  $("#guia-titulo").textContent = MANUAL[rol].titulo;
+  $("#guia-pasos").innerHTML = htmlPasos(rol);
+  $("#btn-guia-continuar").onclick = () => { cerrarModales(); ir(rol === "agricultor" ? "/agricultor/registro" : "/comprador"); };
+  abrirModal("modal-guia");
 }
 $("#form-rol").addEventListener("submit", handleSubmitRol);
 
@@ -1481,6 +1552,7 @@ const CENTRO_DEPTO = {
   "Madre de Dios": [-12.59, -69.19], "Moquegua": [-17.19, -70.94], "Pasco": [-10.68, -76.26], "Piura": [-5.19, -80.63],
   "Puno": [-15.84, -70.02], "San Martín": [-6.03, -76.97], "Tacna": [-18.01, -70.25], "Tumbes": [-3.57, -80.45], "Ucayali": [-8.38, -74.55],
 };
+const HUAYOPATA = [-13.03, -72.50]; // valle del Lucumayo (aprox.)
 const ICONO_PIN = () => L.divIcon({
   className: "",
   html: '<svg width="34" height="44" viewBox="0 0 24 32" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12c0 9 12 20 12 20s12-11 12-20C24 5.4 18.6 0 12 0z" fill="#1f7a4d" stroke="#fff" stroke-width="1.5"/><circle cx="12" cy="12" r="4.5" fill="#fff"/></svg>',
@@ -1514,7 +1586,7 @@ function iniciarMapaFinca() {
     return;
   }
   if (!mapaFinca) {
-    mapaFinca = L.map(cont, { scrollWheelZoom: false }).setView([-9.19, -75.02], 5);
+    mapaFinca = L.map(cont, { scrollWheelZoom: false }).setView(HUAYOPATA, 12); // valle de Huayopata
     CAPA_OSM().addTo(mapaFinca);
     mapaFinca.on("click", (e) => ponerMarcador(e.latlng.lat, e.latlng.lng));
   }
@@ -1527,7 +1599,7 @@ function iniciarMapaFinca() {
 }
 $("#f-depto").addEventListener("change", (e) => {
   const c = CENTRO_DEPTO[e.target.value];
-  if (c && mapaFinca && !$("#f-lat").value) mapaFinca.setView(c, 9);
+  if (c && mapaFinca && !$("#f-lat").value) mapaFinca.setView(e.target.value === "Cusco" ? HUAYOPATA : c, e.target.value === "Cusco" ? 12 : 9);
 });
 $("#btn-mi-ubicacion").addEventListener("click", () => {
   const est = $("#mapa-estado");
@@ -1545,6 +1617,7 @@ function prepararFinca() {
   const form = $("#form-finca");
   const f = estado.finca;
   $("h1", form).textContent = f ? "Editar el perfil de tu chacra / finca" : "Crea el perfil de tu chacra / finca";
+  if (!f && !$("#f-depto").value) $("#f-depto").value = "Cusco"; // por defecto: Cusco / La Convención / Huayopata
   if (f && !form.dataset.relleno) {
     form.dataset.relleno = "1";
     ["nombre_finca", "nombre_productor", "otros_cultivos", "area_hectareas", "departamento", "provincia", "distrito", "direccion_referencia", "descripcion", "latitud", "longitud"]
@@ -1652,15 +1725,11 @@ async function subirFoto(file, carpeta) {
 }
 
 /* =====================================================================
-   05 · MIS PUBLICACIONES (desde Supabase: editar / marcar vendido)
+   05 · MI PERFIL DEL AGRICULTOR: mis cosechas + pedidos recibidos
    ===================================================================== */
 let misLotes = []; // [{ id, creado, d: datos }]
-
-const estadoLote = (d) => {
-  if (d.estado !== "vendido") return ["Disponible", "bg-menta text-bosque"];
-  if (d.pago?.estado === "enviado") return ["Vendido · comisión pagada", "bg-gray-100 text-gray-700"];
-  return ["Vendido · comisión pendiente", "bg-amber-100 text-amber-900"];
-};
+const disponibleDe = (d) => Number(d.disponible ?? d.cantidad_estimada ?? 0);
+const agotado = (d) => ["agotado", "vendido"].includes(d.estado) || disponibleDe(d) <= 0;
 
 async function cargarPublicaciones() {
   const { data, error } = await db
@@ -1675,20 +1744,10 @@ async function cargarPublicaciones() {
 }
 
 function tarjetaPublicacion({ id, creado, d }) {
-  const [txt, cls] = estadoLote(d);
   const u = unidadCorta(d.unidad);
   const foto = (d.fotos || [])[0];
-  const comision = d.pago?.monto ?? 0;
-  let acciones = "";
-  if (d.estado !== "vendido") {
-    acciones = `
-      <div class="grid grid-cols-2 gap-2">
-        <button type="button" data-accion="editar" data-id="${id}" class="h-11 rounded-[10px] border border-linea bg-white text-sm font-semibold hover:border-hoja">Editar</button>
-        <button type="button" data-accion="vendido" data-id="${id}" class="h-11 rounded-[10px] bg-hoja text-sm font-semibold text-white hover:bg-hojaosc">Marcar vendido</button>
-      </div>`;
-  } else if (d.pago?.estado !== "enviado") {
-    acciones = `<button type="button" data-accion="pagar" data-id="${id}" class="h-11 w-full rounded-[10px] bg-bosque text-sm font-semibold text-white hover:bg-hoja">Pagar comisión ${CONFIG.comisionPorcentaje}% · ${soles(comision)}</button>`;
-  }
+  const sinStock = agotado(d);
+  const badge = sinStock ? ["Agotado", "bg-gray-100 text-gray-700"] : ["Disponible", "bg-menta text-bosque"];
   return `
     <article class="flex flex-col overflow-hidden rounded-2xl border border-borde bg-white">
       ${foto
@@ -1697,14 +1756,61 @@ function tarjetaPublicacion({ id, creado, d }) {
       <div class="flex flex-1 flex-col gap-2 p-4">
         <div class="flex items-start justify-between gap-2">
           <h3 class="font-display text-lg font-semibold">${esc(d.producto)}</h3>
-          <span class="shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold ${cls}">${txt}</span>
+          <span class="shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold ${badge[1]}">${badge[0]}</span>
         </div>
-        <span class="text-sm text-musgo">${Number(d.cantidad_estimada || 0).toLocaleString("es-PE")} ${u} · ${soles(d.precio_sugerido)} por ${u}</span>
-        ${d.venta ? `<span class="text-sm font-medium text-bosque">Vendido por ${soles(d.venta.total)}</span>` : ""}
+        <span class="text-sm text-musgo">${soles(d.precio_sugerido)} por ${u}</span>
+        <span class="text-sm font-medium text-bosque">Quedan ${disponibleDe(d).toLocaleString("es-PE")} de ${Number(d.cantidad_estimada || 0).toLocaleString("es-PE")} ${u}</span>
         <span class="text-[13px] text-musgo">Publicado el ${new Date(creado).toLocaleDateString("es-PE")}</span>
-        <div class="mt-auto pt-2">${acciones}</div>
+        <div class="mt-auto grid grid-cols-2 gap-2 pt-2">
+          <button type="button" data-accion="editar" data-id="${id}" class="h-11 rounded-[10px] border border-linea bg-white text-sm font-semibold hover:border-hoja">Editar</button>
+          ${sinStock
+            ? `<button type="button" data-accion="reactivar" data-id="${id}" class="h-11 rounded-[10px] border border-hoja text-sm font-semibold text-hoja hover:bg-brote">Reactivar</button>`
+            : `<button type="button" data-accion="agotar" data-id="${id}" class="h-11 rounded-[10px] border border-linea bg-white text-sm font-semibold hover:border-hoja">Marcar agotado</button>`}
+        </div>
       </div>
     </article>`;
+}
+
+/** Pedidos que compradores hicieron a este agricultor */
+async function renderPedidosRecibidos() {
+  const lista = $("#ped-rec-lista");
+  lista.innerHTML = `<p class="rounded-2xl border border-borde bg-white p-5 text-center text-sm text-musgo">Cargando pedidos…</p>`;
+  const { data, error } = await db
+    .from("contactos")
+    .select("id, created_at, nombre, apellidos, telefono, email, datos")
+    .eq("tipo", "pedido")
+    .eq("datos->>agricultor_id", estado.usuarioId)
+    .order("created_at", { ascending: false });
+  if (error) {
+    console.error("[AgroConnect] No se pudieron leer los pedidos:", error);
+    lista.innerHTML = `<p class="rounded-2xl border border-red-200 bg-red-50 p-5 text-center text-sm font-medium text-red-800" role="alert">No se pudieron cargar los pedidos: ${esc(traducirError(error))}</p>`;
+    return;
+  }
+  $("#ped-rec-count").textContent = data.length ? (data.length === 1 ? "1 pedido" : `${data.length} pedidos`) : "";
+  if (!data.length) {
+    lista.innerHTML = `<p class="rounded-2xl border-2 border-dashed border-linea bg-white p-6 text-center text-musgo">Aún no recibes pedidos. Cuando un comprador pague, aparecerá aquí.</p>`;
+    return;
+  }
+  lista.innerHTML = data.map((r) => {
+    const d = r.datos || {}, u = unidadCorta(d.unidad);
+    const comprador = [r.nombre, r.apellidos].filter(Boolean).join(" ") || "Comprador";
+    const tel = numeroWhatsApp(r.telefono);
+    const msg = `Hola ${r.nombre || ""}, soy de ${d.finca || "AgroConnect"}. Recibí tu pedido de ${d.cantidad} ${u} de ${String(d.producto || "").toLowerCase()} (Orden #${r.id}). ¿Coordinamos la entrega?`;
+    return `
+      <article class="flex flex-wrap items-center gap-4 rounded-2xl border border-borde bg-white p-5">
+        <div class="flex min-w-[220px] flex-1 flex-col gap-1">
+          <span class="text-[13px] font-semibold text-hoja">Orden #${r.id} · ${new Date(r.created_at).toLocaleDateString("es-PE")}</span>
+          <span class="font-display text-lg font-semibold">${esc(d.producto)} · ${Number(d.cantidad).toLocaleString("es-PE")} ${u}</span>
+          <span class="text-sm text-musgo">${esc(comprador)} · pagó ${soles(d.total)} con ${esc(NOMBRE_METODO[d.metodo] || d.metodo)}${d.numero_operacion ? " (op. " + esc(d.numero_operacion) + ")" : ""}</span>
+        </div>
+        <div class="flex flex-col items-end gap-1 text-right">
+          <span class="text-sm text-musgo">Recibes (90%)</span>
+          <span class="font-display text-2xl font-bold text-hoja">${soles(d.monto_agricultor)}</span>
+          <span class="text-xs text-musgo">Retención 10%: fondo ${soles(d.fondo_suelos)} · pasarela ${soles(d.pasarela ?? 0)} · mant. ${soles(d.mantenimiento ?? 0)}</span>
+        </div>
+        ${tel ? `<a href="https://wa.me/${tel}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener noreferrer" class="btn-primary h-11 w-full px-4 text-sm sm:w-auto">WhatsApp del comprador</a>` : ""}
+      </article>`;
+  }).join("");
 }
 
 async function renderPublicaciones() {
@@ -1712,35 +1818,33 @@ async function renderPublicaciones() {
   $("#pub-finca").textContent = nombreFinca();
   $("#pub-finca-info").textContent = f
     ? [f.nombre_productor, f.ubicacion, f.cultivo_principal && "Cultivo principal: " + f.cultivo_principal].filter(Boolean).join(" · ")
-    : "Aún no registras tu chacra. Complétala para poder publicar lotes.";
+    : "Aún no registras tu chacra. Complétala para poder publicar cosechas.";
   const pf = estado.perfil || {};
   $("#pub-persona").textContent = [[pf.nombres, pf.apellidos].filter(Boolean).join(" "), estado.correo, pf.telefono_whatsapp && "WhatsApp " + pf.telefono_whatsapp].filter(Boolean).join(" · ");
   $("#pub-btn-finca").textContent = f ? "Editar mi chacra" : "Registrar mi chacra";
 
   const lista = $("#pub-lista");
   $("#pub-count").textContent = "";
-
   if (!estado.usuarioId) {
-    lista.innerHTML = `<div class="col-span-full rounded-2xl border border-borde bg-white p-8 text-center text-musgo">Inicia sesión para ver y publicar tus lotes. <a href="#/login" class="font-semibold text-hoja">Iniciar sesión</a></div>`;
+    lista.innerHTML = `<div class="col-span-full rounded-2xl border border-borde bg-white p-8 text-center text-musgo">Inicia sesión para ver y publicar tus cosechas. <a href="#/login" class="font-semibold text-hoja">Iniciar sesión</a></div>`;
     return;
   }
+  renderPedidosRecibidos();
   lista.innerHTML = `<p class="col-span-full rounded-2xl border border-borde bg-white p-8 text-center text-musgo">Cargando tus publicaciones…</p>`;
-
   let publicaciones;
   try {
     publicaciones = await cargarPublicaciones();
   } catch (err) {
     console.error("[AgroConnect] No se pudieron leer tus publicaciones:", err);
-    lista.innerHTML = `<p class="col-span-full rounded-2xl border border-red-200 bg-red-50 p-6 text-center text-sm font-medium text-red-800" role="alert">
-      No se pudieron cargar tus publicaciones: ${esc(traducirError(err))}</p>`;
+    lista.innerHTML = `<p class="col-span-full rounded-2xl border border-red-200 bg-red-50 p-6 text-center text-sm font-medium text-red-800" role="alert">No se pudieron cargar tus publicaciones: ${esc(traducirError(err))}</p>`;
     return;
   }
-
   if (!publicaciones.length) {
     lista.innerHTML = `
       <div class="col-span-full flex flex-col items-center gap-3 rounded-2xl border-2 border-dashed border-linea bg-white px-6 py-12 text-center">
         <svg class="h-10 w-10 text-hoja" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>
         <p class="text-[16px] font-medium text-tinta">Aún no tienes publicaciones creadas. ¡Crea tu primera publicación!</p>
+        <a href="#/agricultor/cosecha" class="btn-primary">Registrar nueva cosecha</a>
       </div>`;
     return;
   }
@@ -1748,290 +1852,431 @@ async function renderPublicaciones() {
   lista.innerHTML = publicaciones.map(tarjetaPublicacion).join("");
 }
 
-// Botones de cada tarjeta (Editar / Marcar vendido / Pagar comisión)
-$("#pub-lista").addEventListener("click", (e) => {
+// Botones de cada tarjeta: Editar / Marcar agotado / Reactivar
+$("#pub-lista").addEventListener("click", async (e) => {
   const b = e.target.closest("[data-accion]");
   if (!b) return;
   const lote = misLotes.find((x) => x.id === b.dataset.id);
   if (!lote) return;
-  if (b.dataset.accion === "editar") abrirLote(lote);
-  if (b.dataset.accion === "vendido") abrirVendido(lote);
-  if (b.dataset.accion === "pagar") { estado.lotePago = lote; ir("/agricultor/pago"); }
-});
-
-$("#btn-nueva").addEventListener("click", () => {
-  if (!estado.usuarioId) { avisar("Inicia sesión para publicar un lote.", "error"); ir("/login"); return; }
-  if (!estado.finca) { avisar("Primero completa el perfil de tu chacra.", "error"); ir("/agricultor/finca"); return; }
-  abrirLote(null);
+  if (b.dataset.accion === "editar") { estado.loteEditando = lote; ir("/agricultor/cosecha"); return; }
+  const agotar = b.dataset.accion === "agotar";
+  const datos = { ...lote.d, estado: agotar ? "agotado" : "activo" };
+  if (!agotar && disponibleDe(lote.d) <= 0) datos.disponible = Number(lote.d.cantidad_estimada || 0);
+  b.disabled = true;
+  const { data, error } = await db.from("contactos").update({ datos }).eq("id", lote.id).select("id");
+  if (error || !data?.length) { avisar(error ? traducirError(error) : "No se pudo actualizar (permisos). Ejecuta el SQL versión 7.", "error"); b.disabled = false; return; }
+  avisar(agotar ? "Lote marcado como agotado" : "Lote disponible otra vez");
+  renderPublicaciones();
 });
 
 /* =====================================================================
-   06 · OFRECER / EDITAR LOTE (pestañas, todos los campos obligatorios)
+   06 · REGISTRAR NUEVA COSECHA (pantalla simple: nueva o editar)
    ===================================================================== */
-function mostrarTab(tab) {
-  $$("[data-tab]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === tab)));
-  $$("[data-panel]").forEach((p) => {
-    const on = p.dataset.panel === tab;
-    p.classList.toggle("hidden", !on);
-    p.classList.toggle("grid", on);
-  });
-}
-$$("[data-tab]").forEach((b) => b.addEventListener("click", () => mostrarTab(b.dataset.tab)));
-
-function calcularLote() {
-  const total = (Number($("#l-cant").value) || 0) * (Number($("#l-precio").value) || 0);
-  $("#lote-total").textContent = soles(total);
-  $("#lote-comision").textContent = soles(total * CONFIG.comisionPorcentaje / 100);
+function calcularCosecha() {
+  const total = redondear((Number($("#c-cant").value) || 0) * (Number($("#c-precio").value) || 0));
+  const r = dividir(total);
+  $("#c-total").textContent = soles(total);
+  $("#c-fondo").textContent = soles(r.fondo);
+  $("#c-pasarela").textContent = soles(r.pasarela);
+  $("#c-mant").textContent = soles(r.mant);
+  $("#c-recibes").textContent = soles(r.agri);
   return total;
 }
-["#l-cant", "#l-precio"].forEach((s) => $(s).addEventListener("input", calcularLote));
+["#c-cant", "#c-precio"].forEach((s) => $(s).addEventListener("input", calcularCosecha));
 
-function pintarFotosActuales(urls) {
-  const cont = $("#l-fotos-actuales");
-  cont.innerHTML = (urls || []).map((u) => `<img src="${esc(u)}" alt="Foto actual del lote" class="h-16 w-16 rounded-lg object-cover" />`).join("");
+function pintarFotosCosecha(urls) {
+  const cont = $("#c-fotos-actuales");
+  cont.innerHTML = (urls || []).map((u) => `<img src="${esc(u)}" alt="Foto del producto" class="h-16 w-16 rounded-lg object-cover" />`).join("");
   cont.classList.toggle("hidden", !(urls || []).length);
   cont.classList.toggle("flex", !!(urls || []).length);
 }
-$("#l-fotos").addEventListener("change", (e) => {
+$("#c-fotos").addEventListener("change", (e) => {
   const files = [...e.target.files].slice(0, 6);
   estado.archivos.fotos_lote = files;
-  $("#l-fotos-txt").textContent = files.length ? `${files.length} foto(s) seleccionada(s)` : "Subir hasta 6 fotos";
-  if (files.length) pintarFotosActuales(files.map((f) => URL.createObjectURL(f)));
+  $("#c-fotos-txt").textContent = files.length ? `${files.length} foto(s) seleccionada(s)` : "Subir hasta 6 fotos";
+  if (files.length) pintarFotosCosecha(files.map((f) => URL.createObjectURL(f)));
 });
+$("#c-prod").addEventListener("change", (e) => alternarOtro($("#c-prod-otro-wrap"), e.target.value === "__otros"));
 
-/** Abre la ventana del lote: nuevo (lote = null) o para editar */
-function abrirLote(lote) {
-  const form = $("#form-lote");
+/** Al entrar a la pantalla: vacía (nueva) o con los datos del lote (editar) */
+function prepararCosecha() {
+  const form = $("#form-cosecha");
+  const lote = estado.loteEditando;
+  if (!estado.finca) {
+    avisar("Primero registra tu chacra; luego podrás publicar tus cosechas.", "error");
+    setTimeout(() => ir("/agricultor/finca"));
+    return;
+  }
   form.reset();
   mostrarError(form, "");
-  estado.loteEditando = lote;
+  alternarOtro($("#c-prod-otro-wrap"), false);
   estado.archivos.fotos_lote = [];
-  $("#l-fotos").value = "";
-  $("#l-fotos-txt").textContent = lote ? "Cambiar fotos (opcional)" : "Subir hasta 6 fotos";
-  $("#titulo-lote").textContent = lote ? "Editar lote" : "Ofrecer lote de cosecha";
-  $("#btn-guardar-lote").textContent = lote ? "Guardar cambios" : "Publicar lote a compradores";
-  $("#lote-finca").textContent = `${nombreFinca()} · ${lote ? "Editar publicación" : "Nueva publicación"}`;
+  $("#c-fotos").value = "";
+  $("#cos-badge").textContent = lote ? "Editar cosecha" : `${nombreFinca()} · Nueva cosecha`;
+  $("#cos-titulo").textContent = lote ? "Editar cosecha" : "Registrar Nueva Cosecha";
+  $("#btn-cosecha").textContent = lote ? "Guardar cambios" : "Publicar cosecha";
+  $("#c-fotos-txt").textContent = lote ? "Cambiar fotos (opcional)" : "Subir hasta 6 fotos";
   if (lote) {
     const d = lote.d;
-    ["producto", "variedad", "categoria", "cantidad_estimada", "unidad", "precio_sugerido", "calidad", "disponible_desde", "comentarios"]
+    const sel = $("#c-prod");
+    if ([...sel.options].some((o) => o.value === d.producto)) sel.value = d.producto;
+    else if (d.producto) { sel.value = "__otros"; alternarOtro($("#c-prod-otro-wrap"), true); $("#c-prod-otro").value = d.producto; }
+    ["variedad", "cantidad_estimada", "unidad", "precio_sugerido", "calidad", "disponible_desde", "comentarios"]
       .forEach((k) => { const i = $(`[name="${k}"]`, form); if (i && d[k] != null) i.value = d[k]; });
     const r = $(`[name="entrega"][value="${d.entrega}"]`, form); if (r) r.checked = true;
   }
-  pintarFotosActuales(lote ? lote.d.fotos : []);
-  mostrarTab("datos");
-  calcularLote();
-  abrirModal("modal-lote");
+  pintarFotosCosecha(lote ? lote.d.fotos : []);
+  calcularCosecha();
 }
 
-/** Revisa que TODOS los campos estén llenos; si falta alguno, abre su pestaña */
-function validarLote(form) {
+/** Revisa que todos los campos estén llenos */
+function validarCosecha(form) {
   const faltan = [];
   let primero = null;
-  const revisar = (el, etiqueta, ok) => {
-    if (ok) return;
-    faltan.push(etiqueta);
-    if (!primero) primero = el;
-  };
-  $$("[data-panel] input:not([type=file]):not([type=radio]), [data-panel] select, [data-panel] textarea", form).forEach((el) => {
-    const etiqueta = $(`label[for="${el.id}"]`, form)?.textContent.trim() || el.name;
-    const v = el.value.trim();
-    const esNumero = el.type === "number";
-    revisar(el, etiqueta, esNumero ? Number(v) > 0 : v !== "");
-  });
+  const revisar = (el, etiqueta, ok) => { if (!ok) { faltan.push(etiqueta); primero = primero || el; } };
+  const prod = $("#c-prod").value;
+  revisar($("#c-prod"), "Producto", prod !== "");
+  if (prod === "__otros") revisar($("#c-prod-otro"), "Escribe tu producto", $("#c-prod-otro").value.trim() !== "");
+  [["#c-var", "Variedad"], ["#c-uni", "Unidad"], ["#c-cal", "Calidad"], ["#c-fecha", "Disponible desde"], ["#c-com", "Descripción"]]
+    .forEach(([s, n]) => revisar($(s), n, $(s).value.trim() !== ""));
+  revisar($("#c-cant"), "Cantidad disponible", Number($("#c-cant").value) > 0);
+  revisar($("#c-precio"), "Precio por unidad", Number($("#c-precio").value) > 0);
   revisar($('[name="entrega"]', form), "Forma de entrega", !!$('[name="entrega"]:checked', form));
   const hayFotos = (estado.archivos.fotos_lote || []).length > 0 || (estado.loteEditando?.d.fotos || []).length > 0;
-  revisar($("#l-fotos", form), "Fotos del lote", hayFotos);
-
+  revisar($('label[for="c-fotos"]'), "Fotos del producto", hayFotos);
   if (!faltan.length) return null;
-  const panel = primero.closest("[data-panel]");
-  if (panel) mostrarTab(panel.dataset.panel);
-  (primero.type === "file" ? $('label[for="l-fotos"]', form) : primero).focus?.();
+  primero.focus?.();
   return "Completa todos los campos: " + faltan.join(", ") + ".";
 }
 
-async function handleSubmitLote(e) {
+async function handleSubmitCosecha(e) {
   e.preventDefault();
   const form = e.target;
-  const err = validarLote(form);
+  const err = validarCosecha(form);
   mostrarError(form, err);
-  if (err) return;
+  if (err) { form.scrollIntoView({ behavior: "smooth", block: "end" }); return; }
 
   const lote = estado.loteEditando;
   const d = leerFormulario(form);
   const f = estado.finca || {};
   const pf = estado.perfil || {};
+  const producto = d.producto === "__otros" ? d.producto_otro.trim() : d.producto;
+  const cantidad = Number(d.cantidad_estimada);
+  // Al editar, lo ya vendido se descuenta de la nueva cantidad
+  const vendido = lote ? Math.max(0, Number(lote.d.cantidad_estimada || 0) - disponibleDe(lote.d)) : 0;
 
   const ok = await guardarFormulario(form, async () => {
-    // 1) Fotos: se suben a Supabase Storage (si eligió nuevas)
     let fotos = lote?.d.fotos || [];
     const nuevas = estado.archivos.fotos_lote || [];
     if (nuevas.length) {
       fotos = [];
       for (const file of nuevas) fotos.push(await subirFoto(file, `lotes/${estado.usuarioId}`));
     }
-    // 2) Datos del lote + datos públicos del productor para "Lotes en venta"
     const datos = {
       ...(lote?.d || {}),
-      producto: d.producto,
+      producto,
+      producto_otro: d.producto === "__otros",
+      categoria: producto,
       variedad: d.variedad,
-      categoria: d.categoria,
-      cantidad_estimada: Number(d.cantidad_estimada),
+      cantidad_estimada: cantidad,
+      disponible: Math.max(0, cantidad - vendido),
       unidad: d.unidad,
       precio_sugerido: Number(d.precio_sugerido),
-      valor_estimado: calcularLote(),
       calidad: d.calidad,
       disponible_desde: d.disponible_desde,
       entrega: d.entrega,
       comentarios: d.comentarios,
       fotos,
-      estado: lote?.d.estado || "activo",
+      estado: cantidad - vendido > 0 ? "activo" : "agotado",
       finca: f.nombre_finca || null,
       ubicacion: { departamento: f.departamento, provincia: f.provincia, distrito: f.distrito, latitud: f.latitud ?? null, longitud: f.longitud ?? null },
-      productor: {
-        nombres: pf.nombres || f.nombre_productor || "",
-        apellidos: pf.apellidos || "",
-        edad: edadDesde(pf.fecha_nacimiento),
-        whatsapp: pf.telefono_whatsapp || null,
-        correo: estado.correo || null,
-      },
+      // Perfil público del productor (SIN teléfono ni correo: se entregan solo tras la compra)
+      productor: { nombres: pf.nombres || f.nombre_productor || "", apellidos: pf.apellidos || "", edad: edadDesde(pf.fecha_nacimiento) },
     };
-    // 3) Guardar: nuevo = insert, edición = update (solo el dueño puede)
+    delete datos.pago; delete datos.venta;
     if (lote) {
       const { data, error } = await db.from("contactos").update({ datos }).eq("id", lote.id).select("id");
       if (error) throw new Error(traducirError(error));
-      if (!data || !data.length) throw new Error("No se pudo editar el lote (permisos). Ejecuta el SQL versión 5 en Supabase.");
+      if (!data || !data.length) throw new Error("No se pudo editar la cosecha (permisos). Ejecuta el SQL versión 7 en Supabase.");
     } else {
       await enviarDatos("lote_cosecha", datos);
     }
   });
   if (!ok) return;
-  cerrarModales();
+  estado.loteEditando = null;
   estado.archivos.fotos_lote = [];
-  avisar(lote ? "Lote actualizado" : "¡Lote publicado! Ya aparece en “Lotes en venta”.");
-  renderPublicaciones();
-}
-$("#form-lote").addEventListener("submit", handleSubmitLote);
-
-/* =====================================================================
-   MARCAR COMO VENDIDO → genera el pago del 7% por Yape
-   ===================================================================== */
-const redondear = (n) => Math.round(n * 100) / 100;
-function calcularVenta() {
-  const total = redondear((Number($("#v-cant").value) || 0) * (Number($("#v-precio").value) || 0));
-  const comision = redondear(total * CONFIG.comisionPorcentaje / 100);
-  $("#v-total").textContent = soles(total);
-  $("#v-comision").textContent = soles(comision);
-  return { total, comision };
-}
-["#v-cant", "#v-precio"].forEach((s) => $(s).addEventListener("input", calcularVenta));
-
-function abrirVendido(lote) {
-  const form = $("#form-vendido");
-  form.reset();
-  mostrarError(form, "");
-  estado.loteVendiendo = lote;
-  $("#vendido-lote").textContent = `${lote.d.producto} · ${nombreFinca()}`;
-  $("#v-unidad").textContent = unidadCorta(lote.d.unidad);
-  $("#v-cant").value = lote.d.cantidad_estimada ?? "";
-  $("#v-precio").value = lote.d.precio_sugerido ?? "";
-  calcularVenta();
-  abrirModal("modal-vendido");
-}
-
-async function handleSubmitVendido(e) {
-  e.preventDefault();
-  const form = e.target;
-  const lote = estado.loteVendiendo;
-  const cantidad = Number($("#v-cant").value), precio = Number($("#v-precio").value);
-  if (!(cantidad > 0) || !(precio > 0)) { mostrarError(form, "Escribe la cantidad vendida y el precio final (mayores que 0)."); return; }
-  const { total, comision } = calcularVenta();
-  const datos = {
-    ...lote.d,
-    estado: "vendido",
-    venta: { cantidad, precio_unitario: precio, total, fecha: new Date().toISOString() },
-    pago: { estado: "pendiente", porcentaje: CONFIG.comisionPorcentaje, monto: comision },
-  };
-  const ok = await guardarFormulario(form, async () => {
-    const { data, error } = await db.from("contactos").update({ datos }).eq("id", lote.id).select("id");
-    if (error) throw new Error(traducirError(error));
-    if (!data || !data.length) throw new Error("No se pudo marcar como vendido (permisos). Ejecuta el SQL versión 5 en Supabase.");
-  });
-  if (!ok) return;
-  cerrarModales();
-  estado.lotePago = { ...lote, d: datos };
-  ir("/agricultor/pago"); // aquí aparece el QR de Yape con el 7%
-}
-$("#form-vendido").addEventListener("submit", handleSubmitVendido);
-
-/* =====================================================================
-   07 · PAGO DE COMISIÓN (7%) CON YAPE – solo para lotes vendidos
-   ===================================================================== */
-
-function renderPago() {
-  const l = estado.lotePago;
-  if (!l || !l.d.venta) { setTimeout(() => ir("/agricultor/publicaciones")); return; }
-  const v = l.d.venta, u = unidadCorta(l.d.unidad);
-  // QR real de Yape; si la imagen no existe, se avisa en vez de mostrar un QR falso
-  const cajaQR = $("#yape-qr");
-  const sinQR = `<div class="flex h-[220px] w-[220px] flex-col items-center justify-center gap-2 p-3 text-center">
-      <span class="text-sm text-musgo">Yapea al número</span>
-      <strong class="font-display text-2xl text-bosque">${esc(CONFIG.yape.numero)}</strong>
-      <span class="text-sm text-musgo">a nombre de ${esc(CONFIG.yape.titular)}</span></div>`;
-  if (CONFIG.yape.qrImagen) {
-    const img = new Image(260, 260);
-    img.alt = "Código QR de Yape de AgroConnect";
-    img.className = "h-[260px] w-[260px] object-contain";
-    img.onerror = () => { cajaQR.innerHTML = sinQR; };
-    img.src = CONFIG.yape.qrImagen;
-    cajaQR.replaceChildren(img);
-  } else {
-    cajaQR.innerHTML = sinQR;
-  }
-  $("#yape-titular").textContent = CONFIG.yape.titular;
-  $("#yape-numero").textContent = CONFIG.yape.numero ? "Yape: " + CONFIG.yape.numero : "";
-  $("#pago-pct").textContent = CONFIG.comisionPorcentaje + "%";
-  $("#pago-lote-info").textContent = `${l.d.producto}: vendiste ${Number(v.cantidad).toLocaleString("es-PE")} ${u} a ${soles(v.precio_unitario)} por ${u}.`;
-  $("#pago-monto").value = Number(v.total).toFixed(2);
-  $("#pago-detalle").textContent = `${Number(v.cantidad).toLocaleString("es-PE")} ${u} × ${soles(v.precio_unitario)}`;
-  $("#pago-total").textContent = soles(l.d.pago?.monto ?? redondear(v.total * CONFIG.comisionPorcentaje / 100));
-}
-
-async function handleSubmitPago(e) {
-  e.preventDefault();
-  const form = e.target;
-  const l = estado.lotePago;
-  if (!l) return ir("/agricultor/publicaciones");
-  const d = leerFormulario(form);
-  if (!d.numero_operacion) { mostrarError(form, "Escribe el número de operación de Yape."); return; }
-  const monto = l.d.pago?.monto ?? redondear(l.d.venta.total * CONFIG.comisionPorcentaje / 100);
-  const pagoEnviado = { ...(l.d.pago || {}), estado: "enviado", monto, numero_operacion: d.numero_operacion, fecha: new Date().toISOString() };
-
-  const ok = await guardarFormulario(form, async () => {
-    // 1) Registro del pago (con captura subida a Storage si la adjuntó)
-    await enviarDatos("pago_yape", {
-      lote_id: l.id,
-      producto: l.d.producto,
-      monto_base: l.d.venta.total,
-      porcentaje: CONFIG.comisionPorcentaje,
-      monto_a_pagar: monto,
-      metodo: "yape",
-      numero_operacion: d.numero_operacion,
-      estado: "enviado",
-      finca: l.d.finca || null,
-    }, { captura: estado.archivos.captura });
-    // 2) El lote queda marcado con la comisión pagada
-    const { data, error } = await db.from("contactos").update({ datos: { ...l.d, pago: pagoEnviado } }).eq("id", l.id).select("id");
-    if (error) throw new Error(traducirError(error));
-    if (!data || !data.length) throw new Error("Se registró el pago, pero no se pudo actualizar el lote (permisos). Ejecuta el SQL versión 5.");
-  });
-  if (!ok) return;
-  estado.lotePago = null;
-  estado.archivos.captura = null;
-  form.reset();
-  avisar("¡Gracias! Registramos tu pago de la comisión.");
+  avisar(lote ? "Cosecha actualizada" : "¡Cosecha publicada! Ya aparece en la vitrina de compradores.");
   ir("/agricultor/publicaciones");
 }
-$("#form-pago").addEventListener("submit", handleSubmitPago);
+$("#form-cosecha").addEventListener("submit", handleSubmitCosecha);
+
+/* =====================================================================
+   CHECKOUT: el comprador paga dentro de la app (90% agricultor / 5% fondo / 3% pasarela / 2% mantenimiento)
+   ===================================================================== */
+const NOMBRE_METODO = { yape: "Yape", plin: "Plin", tarjeta: "tarjeta" };
+const numeroWhatsApp = (t) => {
+  const n = String(t || "").replace(/\D/g, "");
+  return n.length === 9 ? "51" + n : n; // celular peruano de 9 dígitos → 51XXXXXXXXX
+};
+
+function pintarQR() {
+  const cajaQR = $("#yape-qr");
+  $("#yape-titular").textContent = CONFIG.yape.titular;
+  if (CONFIG.yape.qrImagen) {
+    const img = new Image(220, 220);
+    img.alt = "Código QR de Yape de AgroConnect";
+    img.className = "h-[220px] w-[220px] object-contain";
+    img.onerror = () => { cajaQR.textContent = "No se pudo cargar el QR."; };
+    img.src = CONFIG.yape.qrImagen;
+    cajaQR.replaceChildren(img);
+  }
+}
+
+function calcularCheckout() {
+  const l = estado.loteCompra;
+  if (!l) return { total: 0, fondo: 0, cantidad: 0 };
+  const cantidad = Number($("#co-cant").value) || 0;
+  const total = redondear(cantidad * l.precio);
+  const r = dividir(total), fondo = r.fondo;
+  $("#co-total").textContent = soles(total);
+  $("#co-fondo").textContent = soles(r.fondo);
+  $("#co-pasarela").textContent = soles(r.pasarela);
+  $("#co-mant").textContent = soles(r.mant);
+  $("#co-agri").textContent = soles(r.agri);
+  $("#btn-pagar").textContent = total > 0 ? `Pagar ${soles(total)}` : "Pagar";
+  return { total, fondo, cantidad };
+}
+$("#co-cant").addEventListener("input", calcularCheckout);
+$$('[name="metodo"]').forEach((r) => r.addEventListener("change", () => {
+  const m = $('[name="metodo"]:checked').value;
+  $("#co-pago-yape").classList.toggle("hidden", m !== "yape");
+  $("#co-pago-plin").classList.toggle("hidden", m !== "plin");
+  $("#co-pago-tarjeta").classList.toggle("hidden", m !== "tarjeta");
+  $("#co-op-wrap").classList.toggle("hidden", m === "tarjeta");
+}));
+
+async function renderCheckout(id) {
+  const form = $("#form-checkout");
+  mostrarError(form, "");
+  form.reset();
+  try { if (!lotesCache.some((x) => x.id === id)) await cargarLotes(); } catch (err) { console.error(err); }
+  const l = lotesCache.find((x) => x.id === id);
+  if (!l || l.agotado) {
+    avisar("Ese lote ya no está disponible.", "error");
+    setTimeout(() => ir("/lotes"));
+    return;
+  }
+  estado.loteCompra = l;
+  const u = unidadCorta(l.unidad);
+  $("#co-producto").innerHTML = `
+    ${l.fotos[0] ? `<img src="${esc(l.fotos[0])}" alt="" class="h-20 w-20 rounded-xl object-cover" />` : `<div class="h-20 w-20 rounded-xl bg-brote"></div>`}
+    <div class="flex flex-col">
+      <span class="font-display text-xl font-semibold">${esc(l.producto)}${l.variedad ? " · " + esc(l.variedad) : ""}</span>
+      <span class="text-sm text-musgo">${esc(l.finca.nombre)} · ${esc(nombreProductor(l.productor))}</span>
+    </div>`;
+  $("#co-unidad").textContent = u;
+  $("#co-cant").max = l.disponible;
+  $("#co-cant").value = Math.min(l.disponible, 1) || "";
+  $("#co-disp").textContent = `Disponibles: ${l.disponible.toLocaleString("es-PE")} ${u}`;
+  $("#co-precio").textContent = `${soles(l.precio)} por ${u}`;
+  $$('[name="metodo"]')[0].dispatchEvent(new Event("change"));
+  pintarQR();
+  calcularCheckout();
+}
+
+async function handleSubmitCheckout(e) {
+  e.preventDefault();
+  const form = e.target;
+  const l = estado.loteCompra;
+  const { total, cantidad } = calcularCheckout();
+  const metodo = $('[name="metodo"]:checked').value;
+  const operacion = $("#co-op").value.trim();
+  let err = null;
+  if (!(cantidad > 0)) err = "Escribe la cantidad que quieres comprar.";
+  else if (cantidad > l.disponible) err = `Solo hay ${l.disponible.toLocaleString("es-PE")} ${unidadCorta(l.unidad)} disponibles.`;
+  else if (metodo !== "tarjeta" && !operacion) err = `Escribe el número de operación de ${NOMBRE_METODO[metodo]}.`;
+  mostrarError(form, err);
+  if (err) return;
+
+  let resultado = null;
+  const ok = await guardarFormulario(form, async () => {
+    const { data, error } = await db.rpc("registrar_pedido", {
+      p_lote_id: Number(l.id), p_cantidad: cantidad, p_metodo: metodo, p_operacion: metodo === "tarjeta" ? "SIMULADO" : operacion,
+    });
+    if (error) {
+      console.error("[AgroConnect] Error al registrar el pedido:", error);
+      if (/function|schema cache|not find/i.test(error.message)) throw new Error("Falta la función de pedidos en Supabase: ejecuta el SQL versión 7.");
+      throw new Error(error.message || "No se pudo registrar el pedido.");
+    }
+    resultado = data;
+  });
+  if (!ok) return;
+  estado.ultimoPedido = {
+    orden: resultado.orden, producto: l.producto, unidad: l.unidad, cantidad, total: resultado.total ?? total,
+    fondo_suelos: resultado.fondo_suelos, pasarela: resultado.pasarela, mantenimiento: resultado.mantenimiento, monto_agricultor: resultado.monto_agricultor, metodo,
+    agricultor_nombre: resultado.agricultor_nombre || l.productor.nombres, whatsapp: resultado.whatsapp, correo: resultado.correo,
+  };
+  lotesCache = []; // el stock cambió
+  ir("/pedido/" + resultado.orden);
+}
+$("#form-checkout").addEventListener("submit", handleSubmitCheckout);
+
+/* =====================================================================
+   ¡PEDIDO CONFIRMADO! – se desbloquea "Coordinar entrega por WhatsApp"
+   ===================================================================== */
+/** Enlace para escribir un correo desde Gmail web (funciona aunque la PC no tenga programa de correo) */
+const enlaceGmail = (para, asunto, cuerpo) =>
+  `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(para)}&su=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
+
+async function renderPedido(id) {
+  const cont = $("#pedido-cont");
+  let p = estado.ultimoPedido && String(estado.ultimoPedido.orden) === String(id) ? estado.ultimoPedido : null;
+  if (!p) {
+    cont.innerHTML = cajaMensaje("Cargando tu pedido…");
+    const { data: filas } = await db.from("contactos").select("id, datos").eq("tipo", "pedido").eq("id", id).order("id");
+    const fila = (filas || [])[0];
+    if (!fila) { cont.innerHTML = cajaMensaje(`No encontramos ese pedido. <a href="#/comprador/perfil" class="font-semibold text-hoja">Ver mis pedidos</a>`); return; }
+    const { data: c } = await db.rpc("contacto_pedido", { p_pedido_id: Number(id) });
+    const d = fila.datos || {};
+    p = { orden: fila.id, producto: d.producto, unidad: d.unidad, cantidad: d.cantidad, total: d.total, fondo_suelos: d.fondo_suelos, pasarela: d.pasarela, mantenimiento: d.mantenimiento,
+          monto_agricultor: d.monto_agricultor, metodo: d.metodo, agricultor_nombre: c?.agricultor_nombre, whatsapp: c?.whatsapp, correo: c?.correo };
+  }
+  const u = unidadCorta(p.unidad);
+  const cant = `${Number(p.cantidad).toLocaleString("es-PE")} ${u}`;
+  const nombre = p.agricultor_nombre || "";
+  const mensaje = `Hola ${nombre}, acabo de comprar ${cant} de ${String(p.producto || "").toLowerCase()} en la app (Orden #${p.orden}). ¿Coordinamos la entrega?`.replace("Hola ,", "Hola,");
+  const wsp = numeroWhatsApp(p.whatsapp);
+  cont.innerHTML = `
+    <div class="card flex flex-col items-center gap-5 text-center">
+      <span class="flex h-20 w-20 items-center justify-center rounded-full bg-hoja text-white">
+        <svg class="h-10 w-10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+      </span>
+      <div class="flex flex-col gap-1">
+        <h1 class="h1">¡Pedido confirmado!</h1>
+        <span class="font-display text-2xl font-bold text-hoja">Orden #${esc(p.orden)}</span>
+      </div>
+      <dl class="grid w-full gap-2 rounded-2xl bg-fondo p-4 text-left text-[15px]">
+        <div class="flex justify-between gap-3"><dt class="text-musgo">Producto</dt><dd class="font-semibold">${esc(p.producto)} · ${esc(cant)}</dd></div>
+        <div class="flex justify-between gap-3"><dt class="text-musgo">Pagado con</dt><dd class="font-semibold">${esc(NOMBRE_METODO[p.metodo] || p.metodo)}</dd></div>
+        <div class="flex justify-between gap-3"><dt class="text-musgo">Para el agricultor (90%)</dt><dd class="font-semibold">${soles(p.monto_agricultor)}</dd></div>
+        <div class="flex justify-between gap-3"><dt class="text-musgo">Fondo de restauración de suelos (5%)</dt><dd class="font-semibold">${soles(p.fondo_suelos)}</dd></div>
+        <div class="flex justify-between gap-3"><dt class="text-musgo">Pasarela de pago (3%)</dt><dd class="font-semibold">${soles(p.pasarela ?? 0)}</dd></div>
+        <div class="flex justify-between gap-3"><dt class="text-musgo">Mantenimiento de la app (2%)</dt><dd class="font-semibold">${soles(p.mantenimiento ?? 0)}</dd></div>
+        <div class="flex justify-between gap-3 border-t border-borde pt-2"><dt class="font-semibold">Total pagado</dt><dd class="font-display text-lg font-bold text-bosque">${soles(p.total)}</dd></div>
+      </dl>
+      ${wsp
+        ? `<a href="https://wa.me/${wsp}?text=${encodeURIComponent(mensaje)}" target="_blank" rel="noopener noreferrer" class="flex min-h-[60px] w-full items-center justify-center gap-3 rounded-2xl bg-[#1fa855] px-5 text-[17px] font-bold text-white hover:bg-[#178a45]">
+             <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+             Coordinar entrega por WhatsApp</a>`
+        : `<p class="w-full rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900">El agricultor no registró su WhatsApp. Escríbele por correo.</p>`}
+      ${p.correo ? `
+        <div class="flex w-full flex-wrap justify-center gap-2">
+          <a href="${enlaceGmail(p.correo, `Orden #${p.orden} – AgroConnect`, mensaje)}" target="_blank" rel="noopener noreferrer" class="btn-outline h-11 px-4 text-sm">Escribir por correo (Gmail)</a>
+          <button type="button" id="btn-copiar-correo" data-correo="${esc(p.correo)}" class="btn-outline h-11 px-4 text-sm">Copiar correo: ${esc(p.correo)}</button>
+        </div>` : ""}
+      <a href="#/comprador/perfil" class="text-sm font-semibold text-hoja hover:underline">Ver mis pedidos</a>
+    </div>`;
+  $("#btn-copiar-correo")?.addEventListener("click", async (e) => {
+    try { await navigator.clipboard.writeText(e.currentTarget.dataset.correo); avisar("Correo copiado"); }
+    catch { avisar("No se pudo copiar. Selecciona el correo y cópialo a mano.", "error"); }
+  });
+}
+
+/* =====================================================================
+   MIS PEDIDOS (comprador) + CALIFICAR AL AGRICULTOR
+   ===================================================================== */
+let misPedidos = [];
+async function renderMisPedidos() {
+  const cont = $("#mis-pedidos");
+  cont.innerHTML = `<p class="rounded-2xl border border-borde bg-white p-5 text-center text-sm text-musgo">Cargando pedidos…</p>`;
+  const { data, error } = await db.from("contactos").select("id, created_at, datos")
+    .eq("tipo", "pedido").eq("user_id", estado.usuarioId).order("created_at", { ascending: false });
+  if (error) { cont.innerHTML = `<p class="rounded-2xl border border-red-200 bg-red-50 p-5 text-center text-sm text-red-800">No se pudieron cargar tus pedidos: ${esc(traducirError(error))}</p>`; return; }
+  misPedidos = data || [];
+  if (!misPedidos.length) {
+    cont.innerHTML = `<p class="rounded-2xl border-2 border-dashed border-linea bg-white p-6 text-center text-musgo">Aún no tienes pedidos. <a href="#/lotes" class="font-semibold text-hoja">Ver lotes en venta</a></p>`;
+    return;
+  }
+  cont.innerHTML = misPedidos.map((r) => {
+    const d = r.datos || {};
+    return `
+      <article class="flex flex-wrap items-center gap-4 rounded-2xl border border-borde bg-white p-5">
+        <div class="flex min-w-[220px] flex-1 flex-col gap-1">
+          <span class="text-[13px] font-semibold text-hoja">Orden #${r.id} · ${new Date(r.created_at).toLocaleDateString("es-PE")}</span>
+          <span class="font-display text-lg font-semibold">${esc(d.producto)} · ${Number(d.cantidad).toLocaleString("es-PE")} ${unidadCorta(d.unidad)}</span>
+          <span class="text-sm text-musgo">${esc(d.finca || "")} · Total ${soles(d.total)}</span>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <a href="#/pedido/${r.id}" class="btn-primary h-11 px-4 text-sm">Coordinar entrega</a>
+          ${d.calificado
+            ? `<span class="flex h-11 items-center rounded-xl bg-menta px-4 text-sm font-semibold text-bosque">Calificado ✓</span>`
+            : `<button type="button" data-calificar="${r.id}" class="btn-outline h-11 px-4 text-sm">Calificar</button>`}
+        </div>
+      </article>`;
+  }).join("");
+}
+$("#mis-pedidos").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-calificar]");
+  if (!b) return;
+  const r = misPedidos.find((x) => String(x.id) === b.dataset.calificar);
+  estado.pedidoCalificando = r;
+  const form = $("#form-calificar");
+  form.reset(); mostrarError(form, "");
+  $("#cal-sub").textContent = `Orden #${r.id}: ${r.datos.producto} de ${r.datos.finca || "la chacra"}`;
+  abrirModal("modal-calificar");
+});
+// Estrellas
+$("#cal-estrellas").innerHTML += [1, 2, 3, 4, 5].map((n) => `
+  <label class="cursor-pointer" title="${n} estrella${n > 1 ? "s" : ""}">
+    <input type="radio" name="estrellas" value="${n}" class="peer sr-only" ${n === 5 ? "checked" : ""} />
+    <span class="block text-4xl text-gray-300 peer-checked:text-amber-400" aria-hidden="true">★</span>
+    <span class="sr-only">${n} estrellas</span>
+  </label>`).join("");
+// Ilumina las estrellas hasta la elegida
+$("#cal-estrellas").addEventListener("change", pintarEstrellas);
+function pintarEstrellas() {
+  const n = Number($('[name="estrellas"]:checked')?.value || 0);
+  $$('#cal-estrellas [name="estrellas"]').forEach((i) => i.nextElementSibling.style.color = Number(i.value) <= n ? "#f59e0b" : "#d1d5db");
+}
+$("#form-calificar").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const form = e.target;
+  const estrellas = Number($('[name="estrellas"]:checked', form)?.value || 0);
+  const ok = await guardarFormulario(form, async () => {
+    const { error } = await db.rpc("calificar_pedido", { p_pedido_id: Number(estado.pedidoCalificando.id), p_estrellas: estrellas, p_comentario: $("#cal-com").value.trim() || null });
+    if (error) throw new Error(/function|schema cache/i.test(error.message) ? "Falta la función de calificaciones: ejecuta el SQL versión 7." : error.message);
+  });
+  if (!ok) return;
+  cerrarModales();
+  avisar("¡Gracias por tu calificación!");
+  calificacionesCache = null;
+  renderMisPedidos();
+});
+
+/* =====================================================================
+   CALIFICACIONES (promedio de estrellas por agricultor)
+   ===================================================================== */
+let calificacionesCache = null;
+async function cargarCalificaciones() {
+  if (calificacionesCache) return calificacionesCache;
+  const { data, error } = await db.from("contactos").select("datos, created_at").eq("tipo", "calificacion").order("created_at", { ascending: false });
+  if (error) { console.warn("[AgroConnect] No se pudieron leer calificaciones:", error); return (calificacionesCache = {}); }
+  calificacionesCache = {};
+  (data || []).forEach((r) => {
+    const d = r.datos || {};
+    const c = (calificacionesCache[d.agricultor_id] ||= { suma: 0, total: 0, comentarios: [] });
+    c.suma += Number(d.estrellas) || 0; c.total++;
+    if (d.comentario) c.comentarios.push({ texto: d.comentario, estrellas: d.estrellas, comprador: d.comprador });
+  });
+  return calificacionesCache;
+}
+const estrellasTexto = (prom) => "★★★★★".slice(0, Math.round(prom)) + "☆☆☆☆☆".slice(0, 5 - Math.round(prom));
+function htmlCalificacion(c, grande = false) {
+  if (!c || !c.total) return `<span class="text-${grande ? "sm" : "xs"} text-musgo">Sin calificaciones aún</span>`;
+  const prom = c.suma / c.total;
+  return `<span class="${grande ? "text-base" : "text-sm"} font-semibold text-amber-600" aria-label="${prom.toFixed(1)} de 5 estrellas">${estrellasTexto(prom)}</span>
+          <span class="${grande ? "text-sm" : "text-xs"} text-musgo">${prom.toFixed(1)} (${c.total} ${c.total === 1 ? "calificación" : "calificaciones"})</span>`;
+}
 
 /* =====================================================================
    10 · COMPRADOR PERSONA
@@ -2129,7 +2374,7 @@ function renderPerfilComprador() {
 }
 
 /* =====================================================================
-   12 · LOTES EN VENTA – datos reales de Supabase (sin datos fijos)
+   12 · LOTES EN VENTA (vitrina) – datos reales, SIN teléfono ni correo
    ===================================================================== */
 const MSG_SIN_LOTES = "No hay lotes disponibles en venta en este momento.";
 const cajaMensaje = (texto) => `<p class="col-span-full rounded-2xl border border-borde bg-white p-10 text-center text-[16px] text-musgo">${texto}</p>`;
@@ -2137,75 +2382,76 @@ const cajaMensaje = (texto) => `<p class="col-span-full rounded-2xl border borde
 /** Convierte una fila de `contactos` (tipo lote_cosecha) en un lote para mostrar */
 function aLote(r) {
   const d = r.datos || {}, u = d.ubicacion || {}, p = d.productor || {};
+  const cantidad = Number(d.cantidad_estimada) || 0;
+  const disponible = Number(d.disponible ?? cantidad) || 0;
   return {
     id: String(r.id),
-    email: r.email,
     fechaPublicacion: r.created_at,
     producto: d.producto || "Producto",
     variedad: d.variedad || "",
-    categoria: d.categoria || "",
-    cantidad: Number(d.cantidad_estimada) || 0,
+    cantidad,
+    disponible,                                   // cantidad que aún se puede comprar
+    agotado: ["agotado", "vendido"].includes(d.estado) || disponible <= 0,
     unidad: d.unidad || "kg",
     precio: Number(d.precio_sugerido) || 0,
     calidad: d.calidad || "—",
-    disponible: d.disponible_desde || null,
+    disponibleDesde: d.disponible_desde || null,  // fecha
     entrega: d.entrega || "",
     comentarios: d.comentarios || "",
     estado: d.estado || "activo",
     fotos: Array.isArray(d.fotos) ? d.fotos : [],
-    venta: d.venta || null,
     userId: r.user_id || null,
     finca: { nombre: d.finca || "Chacra", depto: u.departamento || "", prov: u.provincia || "", dist: u.distrito || "", lat: u.latitud ?? null, lng: u.longitud ?? null },
-    productor: {
-      nombres: p.nombres || "", apellidos: p.apellidos || "",
-      edad: p.edad ?? null, wsp: p.whatsapp || null, correo: p.correo || r.email || null,
-    },
+    // Perfil público del productor: nombre y edad (sin teléfono ni correo)
+    productor: { nombres: p.nombres || "", apellidos: p.apellidos || "", edad: p.edad ?? null },
   };
 }
 
 async function cargarLotes() {
-  const { data, error } = await db
-    .from("contactos")
-    .select("id, created_at, tipo, email, datos, user_id")
-    .eq("tipo", "lote_cosecha")
-    .order("created_at", { ascending: false });
+  const [{ data, error }] = await Promise.all([
+    db.from("contactos").select("id, created_at, tipo, datos, user_id").eq("tipo", "lote_cosecha").order("created_at", { ascending: false }),
+    cargarCalificaciones(),
+  ]);
   if (error) throw error;
   lotesCache = (data || []).map(aLote);
-  // Regiones disponibles según los lotes reales
-  const sel = $("#b-region"), actual = sel.value;
-  const regiones = [...new Set(lotesCache.filter((l) => l.estado !== "vendido").map((l) => l.finca.depto).filter(Boolean))].sort();
-  sel.innerHTML = `<option value="">Todas las regiones</option>` + regiones.map((r) => `<option>${esc(r)}</option>`).join("");
-  sel.value = regiones.includes(actual) ? actual : "";
+  // Productos disponibles para el filtro (los de Huayopata + los que escribieron en "Otros")
+  const sel = $("#b-cat"), actual = sel.value;
+  const productos = [...new Set([...PRODUCTOS, ...lotesCache.filter((l) => !l.agotado).map((l) => l.producto)])];
+  sel.innerHTML = `<option value="">Todos los productos</option>` + productos.map((x) => `<option>${esc(x)}</option>`).join("");
+  sel.value = productos.includes(actual) ? actual : "";
   return lotesCache;
 }
 
-const ubicacionTexto = (f) => [f.prov, f.depto].filter(Boolean).join(", ");
+const ubicacionTexto = (f) => [f.dist, f.prov].filter(Boolean).join(", ") || f.depto;
 const nombreProductor = (p) => [p.nombres, p.apellidos].filter(Boolean).join(" ") || "Productor";
+const iniciales = (p) => ((p.nombres || "P").charAt(0) + (p.apellidos || "").charAt(0)).toUpperCase();
 
 function tarjetaLote(l) {
   const u = unidadCorta(l.unidad), p = l.productor;
-  const ini = ((p.nombres || "P").charAt(0) + (p.apellidos || "").charAt(0)).toUpperCase();
+  const cal = (calificacionesCache || {})[l.userId];
   return `
     <a href="#/lote/${encodeURIComponent(l.id)}" class="group flex flex-col overflow-hidden rounded-2xl border border-borde bg-white transition hover:-translate-y-0.5 hover:border-hoja">
       <div class="relative h-44 bg-brote">
         ${l.fotos[0]
           ? `<img src="${esc(l.fotos[0])}" alt="Foto de ${esc(l.producto)}" class="h-full w-full object-cover" loading="lazy" />`
           : `<span class="absolute bottom-3.5 left-3.5 text-[13px] text-musgo">Sin foto</span>`}
-        ${l.categoria ? `<span class="absolute bottom-3.5 right-3.5 rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-bosque">${esc(l.categoria)}</span>` : ""}
+        <span class="absolute bottom-3.5 right-3.5 rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-bosque">${esc(l.producto)}</span>
       </div>
       <div class="flex flex-col gap-2.5 p-4">
         <div class="flex items-center gap-2.5">
-          <span aria-hidden="true" class="flex h-10 w-10 items-center justify-center rounded-full bg-menta text-sm font-bold text-bosque">${esc(ini)}</span>
+          <span aria-hidden="true" class="flex h-10 w-10 items-center justify-center rounded-full bg-menta text-sm font-bold text-bosque">${esc(iniciales(p))}</span>
           <div class="flex flex-col">
             <span class="font-display text-lg font-semibold">${esc(l.finca.nombre)}</span>
             <span class="text-[13px] text-musgo">${esc(nombreProductor(p))}${ubicacionTexto(l.finca) ? " · " + esc(ubicacionTexto(l.finca)) : ""}</span>
           </div>
         </div>
+        <div class="flex flex-wrap items-center gap-1.5">${htmlCalificacion(cal)}</div>
         <div class="flex items-baseline justify-between gap-2 border-t border-borde pt-2.5">
-          <span class="text-[15px] font-semibold">${esc(l.producto)} · ${l.cantidad.toLocaleString("es-PE")} ${u}</span>
+          <span class="text-[15px] font-semibold">${esc(l.producto)}${l.variedad ? " · " + esc(l.variedad) : ""}</span>
           <span class="whitespace-nowrap font-display text-lg font-bold text-hoja">${soles(l.precio)}/${u}</span>
         </div>
-        <span class="text-sm font-semibold text-hoja group-hover:underline">Ver lote →</span>
+        <span class="text-[13px] text-musgo">Disponibles: ${l.disponible.toLocaleString("es-PE")} ${u}</span>
+        <span class="text-sm font-semibold text-hoja group-hover:underline">Ver y comprar →</span>
       </div>
     </a>`;
 }
@@ -2213,14 +2459,11 @@ function tarjetaLote(l) {
 /** Pinta la lista con los filtros actuales (sin volver a consultar) */
 function pintarLotes() {
   const texto = $("#b-texto").value.trim().toLowerCase();
-  const region = $("#b-region").value;
-  const categoria = $("#b-cat").value;
-  const enVenta = lotesCache.filter((l) => l.estado !== "vendido");
+  const producto = $("#b-cat").value;
+  const enVenta = lotesCache.filter((l) => !l.agotado);
   const lista = enVenta.filter((l) =>
-    (!texto || [l.producto, l.finca.nombre, l.finca.depto, l.finca.prov].some((s) => (s || "").toLowerCase().includes(texto))) &&
-    (!region || l.finca.depto === region) &&
-    (!categoria || l.categoria === categoria));
-
+    (!texto || [l.producto, l.variedad, l.finca.nombre, l.finca.dist, l.finca.prov].some((s) => (s || "").toLowerCase().includes(texto))) &&
+    (!producto || l.producto === producto));
   if (!enVenta.length) {
     $("#lotes-count").textContent = "";
     $("#lotes-lista").innerHTML = cajaMensaje(MSG_SIN_LOTES);
@@ -2247,11 +2490,12 @@ function handleSubmitBusqueda(e) {
   pintarLotes();
 }
 $("#form-busqueda").addEventListener("submit", handleSubmitBusqueda);
-["#b-region", "#b-cat"].forEach((s) => $(s).addEventListener("change", pintarLotes));
+$("#b-cat").addEventListener("change", pintarLotes);
 $("#b-texto").addEventListener("input", pintarLotes);
 
 /* =====================================================================
-   13 · DETALLE DEL LOTE + PERFIL DEL PRODUCTOR
+   13 · DETALLE DEL LOTE (vitrina): fotos, precio, calificación y
+        botón "Comprar ahora". Sin teléfono ni WhatsApp.
    ===================================================================== */
 async function renderDetalle(id) {
   const cont = $("#detalle");
@@ -2261,16 +2505,14 @@ async function renderDetalle(id) {
   if (!l) { cont.innerHTML = cajaMensaje(`Este lote ya no está disponible. <a href="#/lotes" class="font-semibold text-hoja">Ver lotes en venta</a>`); return; }
 
   const p = l.productor, f = l.finca, u = unidadCorta(l.unidad);
-  const ini = ((p.nombres || "P").charAt(0) + (p.apellidos || "").charAt(0)).toUpperCase();
-  const fecha = l.disponible ? new Date(l.disponible + "T00:00:00").toLocaleDateString("es-PE") : "Inmediata";
+  const cal = (calificacionesCache || {})[l.userId];
+  const fecha = l.disponibleDesde ? new Date(l.disponibleDesde + "T00:00:00").toLocaleDateString("es-PE") : "Inmediata";
   const detalles = [
-    ["Cantidad estimada", `${l.cantidad.toLocaleString("es-PE")} ${u}`], ["Variedad", l.variedad || "—"], ["Calidad", l.calidad],
-    ["Disponible desde", fecha], ["Entrega", ENTREGAS[l.entrega] || "—"], ["Valor estimado", soles(l.cantidad * l.precio)],
+    ["Disponibles", `${l.disponible.toLocaleString("es-PE")} ${u}`], ["Variedad", l.variedad || "—"], ["Calidad", l.calidad],
+    ["Disponible desde", fecha], ["Entrega", ENTREGAS[l.entrega] || "—"], ["Precio por unidad", soles(l.precio)],
   ];
-  // Historial de ventas: lotes de este mismo productor marcados como vendidos
-  const mismoDueno = (x) => (l.userId ? x.userId === l.userId : x.email && x.email === l.email);
-  const ventas = lotesCache.filter((x) => mismoDueno(x) && x.estado === "vendido");
-  const vendido = l.estado === "vendido";
+  // Historial: otros lotes del mismo productor que ya se vendieron por completo
+  const ventas = lotesCache.filter((x) => x.userId && x.userId === l.userId && x.agotado);
   const ubic = [f.dist, f.prov, f.depto].filter(Boolean).join(", ");
 
   cont.innerHTML = `
@@ -2278,33 +2520,37 @@ async function renderDetalle(id) {
       <section class="flex min-w-0 flex-[999_1_560px] flex-col gap-5">
         ${l.fotos.length
           ? `<img src="${esc(l.fotos[0])}" alt="Foto de ${esc(l.producto)}" class="h-80 w-full rounded-3xl object-cover" id="foto-principal" />
-             ${l.fotos.length > 1 ? `<div class="flex flex-wrap gap-2.5">${l.fotos.map((u, i) => `<button type="button" data-foto-url="${esc(u)}" class="overflow-hidden rounded-xl border-2 ${i === 0 ? "border-hoja" : "border-transparent"}"><img src="${esc(u)}" alt="Foto ${i + 1} del lote" class="h-16 w-16 object-cover" /></button>`).join("")}</div>` : ""}`
+             ${l.fotos.length > 1 ? `<div class="flex flex-wrap gap-2.5">${l.fotos.map((src, i) => `<button type="button" data-foto-url="${esc(src)}" class="overflow-hidden rounded-xl border-2 ${i === 0 ? "border-hoja" : "border-transparent"}"><img src="${esc(src)}" alt="Foto ${i + 1} del lote" class="h-16 w-16 object-cover" /></button>`).join("")}</div>` : ""}`
           : `<div class="flex h-80 items-center justify-center rounded-3xl bg-brote font-medium text-musgo">Sin foto</div>`}
         <div class="flex flex-col gap-5 rounded-3xl border border-borde bg-white p-7">
           <div class="flex flex-wrap items-start justify-between gap-4">
             <div class="flex flex-col gap-1.5">
-              <span class="self-start rounded-full ${vendido ? "bg-gray-100 text-gray-700" : "bg-menta text-bosque"} px-2.5 py-1 text-xs font-semibold">${vendido ? "Vendido" : esc(l.categoria || "Disponible")}</span>
-              <h1 class="font-display text-4xl font-bold text-bosque">${esc(l.producto)}</h1>
+              <span class="self-start rounded-full ${l.agotado ? "bg-gray-100 text-gray-700" : "bg-menta text-bosque"} px-2.5 py-1 text-xs font-semibold">${l.agotado ? "Agotado" : "Disponible"}</span>
+              <h1 class="font-display text-4xl font-bold text-bosque">${esc(l.producto)}${l.variedad ? ` <span class="text-2xl font-semibold text-musgo">· ${esc(l.variedad)}</span>` : ""}</h1>
               <span class="text-[15px] text-musgo">${esc(f.nombre)}${ubicacionTexto(f) ? " · " + esc(ubicacionTexto(f)) : ""}</span>
+              <div class="flex flex-wrap items-center gap-1.5">${htmlCalificacion(cal, true)}</div>
             </div>
             <div class="sm:text-right">
               <span class="block font-display text-3xl font-bold text-hoja">${soles(l.precio)}</span>
-              <span class="text-sm text-musgo">precio sugerido por ${u}</span>
+              <span class="text-sm text-musgo">por ${u}</span>
             </div>
           </div>
-          <h2 class="font-display text-xl font-semibold">Detalles del producto</h2>
           <dl class="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
             ${detalles.map(([k, v]) => `<div class="rounded-xl bg-fondo p-3.5"><dt class="text-[13px] text-musgo">${k}</dt><dd class="mt-1 font-semibold">${esc(v)}</dd></div>`).join("")}
           </dl>
           ${l.comentarios ? `<p class="text-[15px] leading-relaxed text-musgo">${esc(l.comentarios)}</p>` : ""}
+          ${l.agotado
+            ? `<p class="flex h-[60px] items-center justify-center rounded-xl bg-gray-100 px-6 font-semibold text-gray-700">Este lote está agotado</p>`
+            : `<a href="#/comprar/${encodeURIComponent(l.id)}" class="btn-primary h-[60px] text-[18px]">Comprar ahora</a>
+               <p class="-mt-2 text-center text-[13px] text-musgo">Pagas dentro de la app. El agricultor recibe el 90%; se retiene 10% (5% fondo de suelos, 3% pasarela, 2% mantenimiento). Después del pago podrás coordinar la entrega por WhatsApp.</p>`}
         </div>
       </section>
 
       <aside class="flex flex-[1_1_340px] flex-col gap-5">
         <div class="flex flex-col gap-4 rounded-3xl border border-borde bg-white p-6">
-          <h2 class="font-display text-xl font-semibold">Perfil del productor</h2>
+          <h2 class="font-display text-xl font-semibold">Perfil del agricultor</h2>
           <div class="flex items-center gap-3.5">
-            <span aria-hidden="true" class="flex h-16 w-16 items-center justify-center rounded-full bg-hoja font-display text-[22px] font-bold text-white">${esc(ini)}</span>
+            <span aria-hidden="true" class="flex h-16 w-16 items-center justify-center rounded-full bg-hoja font-display text-[22px] font-bold text-white">${esc(iniciales(p))}</span>
             <div class="flex flex-col">
               <span class="font-display text-lg font-semibold">${esc(nombreProductor(p))}</span>
               ${p.edad != null ? `<span class="text-sm text-musgo">${p.edad} años</span>` : ""}
@@ -2314,85 +2560,41 @@ async function renderDetalle(id) {
             <span class="text-sm font-semibold">Ubicación de la parcela</span>
             ${f.lat != null && f.lng != null
               ? `<div id="mapa-detalle" class="z-0 h-48 overflow-hidden rounded-xl border border-borde bg-brote" role="img" aria-label="Mapa con la ubicación de la parcela"></div>
-                 <span class="text-sm text-musgo">${esc(ubic)}</span>
-                 <a href="https://www.google.com/maps?q=${f.lat},${f.lng}" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-hoja hover:underline">Abrir en Google Maps →</a>`
-              : `<div class="flex h-36 items-center justify-center gap-2 rounded-xl border border-borde bg-brote px-3 text-center text-sm text-musgo">
-                   <svg class="h-5 w-5 shrink-0 text-hoja" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-                   ${esc(ubic || "Sin ubicación registrada")}
-                 </div>`}
+                 <span class="text-sm text-musgo">${esc(ubic)}</span>`
+              : `<div class="flex h-28 items-center justify-center gap-2 rounded-xl border border-borde bg-brote px-3 text-center text-sm text-musgo">${esc(ubic || "Sin ubicación registrada")}</div>`}
           </div>
         </div>
 
         <div class="flex flex-col gap-3 rounded-3xl border border-borde bg-white p-6">
+          <h2 class="font-display text-xl font-semibold">Calificaciones</h2>
+          <div class="flex flex-wrap items-center gap-1.5">${htmlCalificacion(cal, true)}</div>
+          ${(cal?.comentarios || []).slice(0, 3).map((c) => `<blockquote class="rounded-xl bg-fondo p-3 text-sm"><span class="text-amber-600">${estrellasTexto(c.estrellas)}</span> “${esc(c.texto)}” <span class="text-musgo">— ${esc(c.comprador || "Comprador")}</span></blockquote>`).join("")}
+        </div>
+
+        <div class="flex flex-col gap-3 rounded-3xl border border-borde bg-white p-6">
           <h2 class="font-display text-xl font-semibold">Historial de ventas</h2>
-          ${ventas.length ? `
-            <div class="overflow-x-auto"><table class="w-full text-sm">
-              <thead><tr class="border-b border-borde text-left text-musgo"><th scope="col" class="py-2 font-semibold">Producto</th><th scope="col" class="py-2 font-semibold">Cantidad</th><th scope="col" class="py-2 text-right font-semibold">Fecha</th></tr></thead>
-              <tbody>${ventas.map((v) => `<tr class="border-b border-fondo"><td class="py-2.5">${esc(v.producto)}</td><td class="py-2.5">${Number(v.venta?.cantidad ?? v.cantidad).toLocaleString("es-PE")} ${unidadCorta(v.unidad)}</td><td class="py-2.5 text-right text-musgo">${new Date(v.venta?.fecha || v.fechaPublicacion).toLocaleDateString("es-PE")}</td></tr>`).join("")}</tbody>
-            </table></div>` : `<p class="text-sm text-musgo">Aún no tiene ventas registradas en AgroConnect.</p>`}
-          <span class="text-[13px] text-musgo">${ventas.length} ${ventas.length === 1 ? "venta completada" : "ventas completadas"}</span>
+          ${ventas.length
+            ? `<ul class="flex flex-col gap-1.5 text-sm">${ventas.map((v) => `<li class="flex justify-between gap-2 border-b border-fondo py-1.5"><span>${esc(v.producto)} · ${v.cantidad.toLocaleString("es-PE")} ${unidadCorta(v.unidad)}</span><span class="text-musgo">${new Date(v.fechaPublicacion).toLocaleDateString("es-PE")}</span></li>`).join("")}</ul>`
+            : `<p class="text-sm text-musgo">Aún no tiene lotes vendidos por completo en AgroConnect.</p>`}
         </div>
       </aside>
     </div>
 
-    <div class="flex flex-wrap justify-center gap-4">
-      ${vendido
-        ? `<p class="flex h-[60px] items-center rounded-xl bg-gray-100 px-6 font-semibold text-gray-700">Este lote ya fue vendido</p>`
-        : `<button type="button" id="btn-interesado" class="btn-primary h-[60px] min-w-[256px] text-[17px]">Estoy interesado</button>`}
-      <button type="button" id="btn-volver" class="btn-outline h-[60px] min-w-[176px] text-[17px]">Volver</button>
+    <div class="flex justify-center">
+      <button type="button" id="btn-volver" class="btn-outline h-[52px] min-w-[176px]">Volver</button>
     </div>`;
 
-  $("#btn-interesado")?.addEventListener("click", () => abrirContacto(l));
-  // Galería de fotos
+  $("#btn-volver").addEventListener("click", () => (history.length > 1 ? history.back() : ir("/lotes")));
   $$("[data-foto-url]", cont).forEach((b) => b.addEventListener("click", () => {
     $("#foto-principal").src = b.dataset.fotoUrl;
     $$("[data-foto-url]", cont).forEach((x) => x.classList.toggle("border-hoja", x === b));
   }));
-  // Mapa de la parcela (solo lectura)
   if (window.L && $("#mapa-detalle")) {
     const m = L.map("mapa-detalle", { scrollWheelZoom: false, dragging: !L.Browser.mobile }).setView([f.lat, f.lng], 14);
     CAPA_OSM().addTo(m);
     L.marker([f.lat, f.lng], { icon: ICONO_PIN(), title: "Parcela" }).addTo(m);
     setTimeout(() => m.invalidateSize(), 60);
   }
-  $("#btn-volver").addEventListener("click", () => (history.length > 1 ? history.back() : ir("/lotes")));
-}
-
-/* =====================================================================
-   14 · ESTOY INTERESADO – WhatsApp abre directamente la app
-   ===================================================================== */
-function abrirContacto(l) {
-  const p = l.productor;
-  const nombre = nombreProductor(p);
-  const msg = `Hola ${p.nombres || ""}, me interesa tu lote de ${l.producto.toLowerCase()} publicado en AgroConnect.`.replace("Hola ,", "Hola,");
-  const wsp = (p.wsp || "").replace(/\D/g, "");
-  const wspIntl = wsp.length === 9 ? "51" + wsp : wsp; // celular peruano de 9 dígitos → 51XXXXXXXXX
-  const telVisible = wspIntl ? "+" + wspIntl.replace(/^(\d{2})(\d{3})(\d{3})(\d{3})$/, "$1 $2 $3 $4") : "";
-
-  $("#contacto-ini").textContent = ((p.nombres || "P").charAt(0) + (p.apellidos || "").charAt(0)).toUpperCase();
-  $("#contacto-nombre").textContent = nombre;
-  $("#contacto-lote").textContent = `${l.finca.nombre} · ${l.producto}`;
-  $$("[data-tel]").forEach((s) => (s.textContent = telVisible));
-  $("#c-mail-txt").textContent = p.correo || "";
-
-  // Solo se muestran los botones con datos reales del productor
-  $("#c-wsp").classList.toggle("hidden", !wspIntl);
-  $("#c-tel").classList.toggle("hidden", !wspIntl);
-  $("#c-mail").classList.toggle("hidden", !p.correo);
-  if (wspIntl) {
-    $("#c-wsp").href = `https://wa.me/${wspIntl}?text=${encodeURIComponent(msg)}`; // abre la app de WhatsApp
-    $("#c-tel").href = `tel:+${wspIntl}`;
-  }
-  if (p.correo) $("#c-mail").href = `mailto:${p.correo}?subject=${encodeURIComponent("Lote de " + l.producto + " – AgroConnect")}&body=${encodeURIComponent(msg)}`;
-
-  const registrar = (canal) =>
-    enviarDatos("interes_lote", { lote_id: l.id, producto: l.producto, finca: l.finca.nombre, productor: nombre, canal })
-      .catch((err) => console.error(err));
-  $("#c-wsp").onclick = () => registrar("whatsapp");
-  $("#c-tel").onclick = () => registrar("llamada");
-  $("#c-mail").onclick = () => registrar("correo");
-
-  abrirModal("modal-contacto");
 }
 
 /* =====================================================================
@@ -2401,8 +2603,6 @@ function abrirContacto(l) {
 iniciarPlantillas();
 iniciarOtros();
 $("#b-cat").innerHTML += CATEGORIAS.map((c) => `<option>${c}</option>`).join("");
-$("#lote-pct-label").textContent = `Comisión solo si vendes (${CONFIG.comisionPorcentaje}%)`;
-$$("[data-pct]").forEach((s) => (s.textContent = CONFIG.comisionPorcentaje + "%"));
 
 // Supabase avisa cuando la persona vuelve del correo "¿Olvidaste tu contraseña?"
 db.auth.onAuthStateChange((evento) => {
