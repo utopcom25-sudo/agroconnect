@@ -142,7 +142,7 @@
         </span>
         <div class="flex flex-col gap-1">
           <h3 class="font-display text-xl font-semibold">Retención del 10% en cada compra</h3>
-          <p class="text-menta">Cuando un comprador paga, el sistema separa automáticamente el 10%: 5% para recuperar los suelos de Huayopata, 3% para la pasarela de pago y 2% para el mantenimiento de la app. El agricultor recibe el 90%.</p>
+          <p class="text-menta">El comprador paga el 100% a la cuenta de AgroConnect. Cuando recibe el producto, AgroConnect transfiere el 90% al agricultor y retiene el 10%: 5% para recuperar los suelos de Huayopata, 3% para la pasarela de pago y 2% para el mantenimiento de la app.</p>
         </div>
       </div>
     </div>
@@ -450,15 +450,18 @@
           <label class="flex cursor-pointer flex-col items-center gap-1 rounded-2xl border border-linea p-4 text-center font-semibold has-[:checked]:border-2 has-[:checked]:border-hoja has-[:checked]:bg-brote"><input type="radio" name="metodo" value="tarjeta" class="sr-only" /><span class="text-lg text-bosque">Tarjeta</span></label>
         </div>
         <div id="co-pago-yape" class="flex flex-col items-center gap-3 text-center">
-          <p class="text-sm text-musgo">Escanea el QR desde tu app Yape y paga el total.</p>
+          <p class="text-sm text-musgo">Escanea el QR de AgroConnect desde tu app Yape y paga el total (100%).</p>
           <div class="rounded-2xl border-2 border-hoja bg-white p-3" id="yape-qr"></div>
           <span class="text-sm text-musgo">Titular: <b id="yape-titular"></b></span>
+        </div>
+        <div class="rounded-2xl border border-borde bg-fondo p-4 text-left text-[13px] leading-relaxed text-musgo">
+          <b class="text-tinta">¿Cómo se reparte tu pago?</b> Pagas el <b>100%</b> a la cuenta de AgroConnect. Verificamos que el dinero llegó y, cuando confirmes que recibiste el producto, <b>AgroConnect transfiere el 90% al agricultor</b>. Del 10% restante: 5% va al fondo de restauración de suelos, 3% cubre los costos de cobro y 2% el mantenimiento de la app.
         </div>
         <div id="co-pago-plin" class="hidden rounded-2xl border border-borde bg-fondo p-4 text-sm text-musgo">
           En esta versión de prueba, el pago con Plin es <b>simulado</b>. Escribe cualquier número de operación para continuar.
         </div>
         <div id="co-pago-tarjeta" class="hidden rounded-2xl border border-borde bg-fondo p-4 text-sm text-musgo">
-          En esta versión de prueba, el pago con tarjeta es <b>simulado</b>: no se piden datos de tarjeta. En la versión final se conectará una pasarela de pagos (por ejemplo Culqi, Izipay o Mercado Pago) que hace la división 90% / 5% / 3% / 2% automáticamente.
+          En esta versión de prueba, el pago con tarjeta es <b>simulado</b>: no se piden datos de tarjeta. En la versión final se conectará una pasarela de pagos (por ejemplo Culqi, Izipay o Mercado Pago) para recibir el pago; luego AgroConnect transfiere el 90% al agricultor.
         </div>
         <div id="co-op-wrap"><label class="label" for="co-op">N° de operación</label><input id="co-op" name="numero_operacion" class="input" inputmode="numeric" placeholder="Ej. 01234567" /></div>
         <p class="hidden rounded-lg bg-red-50 px-4 py-3 text-sm font-medium text-red-800" data-error role="alert"></p>
@@ -1090,7 +1093,7 @@ const MANUAL = {
       ["Crea tu cuenta", "Con tu correo y una contraseña, o con “Continuar con Google”."],
       ["Registra tu chacra", "Nombre, cultivo principal y ubicación en Huayopata. Marca tu parcela en el mapa."],
       ["Registra tu cosecha", "En “Mi perfil” pulsa “Registrar nueva cosecha”: producto, cantidad, precio por unidad y fotos. Publicar es gratis."],
-      ["Recibe pedidos pagados", "Cuando un comprador paga, verás el pedido en “Pedidos recibidos” con lo que te corresponde: el 90% del total (se retiene 10%: 5% fondo de suelos, 3% pasarela, 2% mantenimiento)."],
+      ["Recibe pedidos pagados", "Cuando un comprador paga, verás el pedido en “Pedidos recibidos” con lo que te corresponde: el 90% del total. El comprador paga a AgroConnect y, cuando recibe el producto, AgroConnect te transfiere tu 90% (se retiene 10%: 5% fondo de suelos, 3% pasarela, 2% mantenimiento)."],
       ["Coordina la entrega", "El comprador te escribirá por WhatsApp con el número de orden. También puedes escribirle tú desde el pedido."],
     ],
   },
@@ -1099,7 +1102,7 @@ const MANUAL = {
     pasos: [
       ["Crea tu cuenta", "Como persona o como empresa (con RUC)."],
       ["Explora la vitrina", "En “Lotes en venta” ves las cosechas de Huayopata con fotos, precio por unidad y la calificación del agricultor."],
-      ["Compra ahora", "Elige la cantidad y paga dentro de la app con Yape, Plin o tarjeta. El agricultor recibe el 90%; el 10% se reparte en 5% fondo de restauración de suelos, 3% pasarela de pago y 2% mantenimiento."],
+      ["Compra ahora", "Elige la cantidad y paga el 100% a la cuenta de AgroConnect con Yape, Plin o tarjeta. Al recibir tu producto, AgroConnect transfiere el 90% al agricultor; el 10% se reparte en 5% fondo de suelos, 3% costos de cobro y 2% mantenimiento."],
       ["¡Pedido confirmado!", "Recibes tu número de orden y se habilita el botón “Coordinar entrega por WhatsApp”."],
       ["Coordina y califica", "Acuerda la entrega por WhatsApp (ubicación, fotos, transporte) y luego califica al agricultor en “Mis pedidos”."],
     ],
@@ -2164,6 +2167,7 @@ async function renderPedido(id) {
         <div class="flex justify-between gap-3"><dt class="text-musgo">Mantenimiento de la app (2%)</dt><dd class="font-semibold">${soles(p.mantenimiento ?? 0)}</dd></div>
         <div class="flex justify-between gap-3 border-t border-borde pt-2"><dt class="font-semibold">Total pagado</dt><dd class="font-display text-lg font-bold text-bosque">${soles(p.total)}</dd></div>
       </dl>
+      <p class="w-full rounded-xl bg-brote px-4 py-3 text-left text-[13px] leading-relaxed text-musgo">Tu pago llegó a la cuenta de AgroConnect. Cuando confirmes que recibiste el producto, <b>AgroConnect transferirá ${soles(p.monto_agricultor)} (90%) al agricultor</b>.</p>
       ${wsp
         ? `<a href="https://wa.me/${wsp}?text=${encodeURIComponent(mensaje)}" target="_blank" rel="noopener noreferrer" class="flex min-h-[60px] w-full items-center justify-center gap-3 rounded-2xl bg-[#1fa855] px-5 text-[17px] font-bold text-white hover:bg-[#178a45]">
              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
